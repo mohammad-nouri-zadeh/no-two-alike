@@ -1,10 +1,15 @@
-// motion.js: movement that answers the visitor. No dependencies and no look of its own.
-// Copy it next to your page:  import { track, part, mix } from './motion.js'
+// motion.js: movement that answers the visitor. No dependencies, no build step and no look of its own.
+// Copy it next to your page and load it before your own script. This also works when the page is opened from the disk:
+//   <script src="motion.js" defer></script>
+//   <script src="page.js" defer></script>      const { track, part, mix } = motion
+// With a bundler:  import './motion.js'  and then the same line.
 //
 // Promises: the page always scrolls by itself, never through this file. Nothing here hides content, so a
 // broken script leaves a readable page. Visitors who ask for reduced motion get still states, not travel.
 // Where an element is asked for, a selector works too. What keeps running gives back a function that stops it.
 
+globalThis.motion = (() => {
+'use strict'
 const root = document.documentElement
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const on = (el, types, fn, how) => types.split(' ').forEach((type) => el.addEventListener(type, fn, how))
@@ -14,9 +19,9 @@ const fail = (text) => { throw new Error('motion.js: ' + text) }
 const unnamed = (el) => el.matches('[aria-label],[aria-labelledby],[aria-hidden=true]') || console.warn('motion.js: this needs an aria-label', el)
 
 /** Does the visitor ask for reduced motion right now? */
-export const reduced = () => calm.matches
+const reduced = () => calm.matches
 /** Calls cb(true or false) now and whenever the answer changes. */
-export const onReduced = (cb) => { const stop = new AbortController(); cb(calm.matches); on(calm, 'change', () => cb(calm.matches), stop); return () => stop.abort() }
+const onReduced = (cb) => { const stop = new AbortController(); cb(calm.matches); on(calm, 'change', () => cb(calm.matches), stop); return () => stop.abort() }
 
 // One frame loop for everything. A job gets the seconds since the last frame and returns true to go on.
 const jobs = new Set()
@@ -33,7 +38,7 @@ const catchUp = (dt, time) => jump || !(time > 0) ? 1 : 1 - Math.exp(-3 * dt / t
 // For tools that photograph the page: window.__settle() makes everything that is still on its way arrive at once and
 // resolves when it is drawn. A 3D scene of yours can join: window.__settlers.scene = async () => { jump there and draw }.
 const waiting = window.__settlers ??= {}
-export const settle = window.__settle ??= async () => { for (const name of Object.keys(waiting).sort()) await waiting[name]() }
+const settle = window.__settle ??= async () => { for (const name of Object.keys(waiting).sort()) await waiting[name]() }
 waiting.motion = async () => {
   document.getAnimations().forEach((a) => a.id === 'flip' && a.finish())
   jump = true
@@ -41,9 +46,9 @@ waiting.motion = async () => {
   if (!waiting.scene) await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok)))
 }
 
-export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
+const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 /** Between a and b: numbers, arrays, CSS colours, and texts with the same numbers in them ('10px 4deg'). */
-export const mix = (a, b, t) => {
+const mix = (a, b, t) => {
   if (Array.isArray(a)) return a.map((v, i) => mix(v, b[i], t))
   if (typeof a !== 'string') return a + (b - a) * t
   if (/^(#|[a-z]+$|rgb|hsl|hwb|lab|lch|ok|color)/i.test(a)) return `color-mix(in oklab, ${b} ${clamp(t) * 100}%, ${a})`
@@ -51,11 +56,11 @@ export const mix = (a, b, t) => {
   return a.replace(/-?[\d.]+/g, (v) => +mix(+v, +to.shift(), t).toFixed(4))
 }
 /** Plain curves for part() and keys(). Write your own when the thing you show has a weight of its own. */
-export const ease = { in: (p) => p ** 3, out: (p) => 1 - (1 - p) ** 3, both: (p) => p < .5 ? 4 * p ** 3 : 1 - 4 * (1 - p) ** 3 }
+const ease = { in: (p) => p ** 3, out: (p) => 1 - (1 - p) ** 3, both: (p) => p < .5 ? 4 * p ** 3 : 1 - 4 * (1 - p) ** 3 }
 /** The piece of p between a and b, as 0..1:  part(p, .2, .5)  is 0 until .2 and 1 from .5 on. */
-export const part = (p, a, b, curve = (x) => x) => curve(b > a ? clamp((p - a) / (b - a)) : +(p >= a))
+const part = (p, a, b, curve = (x) => x) => curve(b > a ? clamp((p - a) / (b - a)) : +(p >= a))
 /** A value at p from stops:  keys(p, [[0, 10], [.4, 80], [1, 0]]).  Takes everything that mix takes. */
-export const keys = (p, stops, curve) => {
+const keys = (p, stops, curve) => {
   const i = stops.findIndex((stop) => stop[0] >= p)
   return i < 1 ? stops.at(i)[1] : mix(stops[i - 1][1], stops[i][1], part(p, stops[i - 1][0], stops[i][0], curve))
 }
@@ -80,7 +85,7 @@ const scrolls = (el, how = getComputedStyle(el).overflowY) => /auto|scroll/.test
  *  For a pinned scene, track the tall wrapper around the sticky box with start 'top top' and end 'bottom bottom'.
  *  smooth: seconds the picture takes to catch up with the scroll. rest: the still states for reduced motion, as places
  *  or as a number of equal steps. The value is also written on the element as the CSS variable --p. */
-export const track = (target, cb = () => {}, { start = 'top bottom', end = 'bottom top', smooth = 0, rest = 3, name = '--p' } = {}) => {
+const track = (target, cb = () => {}, { start = 'top bottom', end = 'bottom top', smooth = 0, rest = 3, name = '--p' } = {}) => {
   const edges = [start, end].map((words) => words.trim().split(/\s+/))
   if (edges.flat().some((word) => Number.isNaN(spot(word, 1))) || edges.flat().length !== 4) fail(`track cannot read "${start}" or "${end}"`)
   const stills = Array.isArray(rest) ? rest : Array.from({ length: rest }, (_, i) => i / (rest - 1 || 1))
@@ -125,7 +130,7 @@ export const track = (target, cb = () => {}, { start = 'top bottom', end = 'bott
 
 /** Calls cb(el) the first time an element comes into view, or at once if the visitor is already past it.
  *  For starting something that is worth seeing from its beginning. Text must never wait invisible for it. */
-export const once = (target, cb, { at = .3 } = {}) => {
+const once = (target, cb, { at = .3 } = {}) => {
   const seer = new IntersectionObserver((list) => list.forEach((e) => {
     if (e.intersectionRatio >= at || e.intersectionRect.height >= at * innerHeight || e.boundingClientRect.bottom < 0) { seer.unobserve(e.target); cb(e.target) }
   }), { threshold: [0, .02, .05, .1, .2, .4, .6, .8, 1, at] })
@@ -134,7 +139,7 @@ export const once = (target, cb, { at = .3 } = {}) => {
 }
 
 /** cb(dt, seconds) on every frame while the element is on screen and the tab is open. With reduced motion it draws one still frame. */
-export const loop = (target, cb) => {
+const loop = (target, cb) => {
   let seen = false, time = 0
   const step = (dt) => { if (!seen || calm.matches) return false; cb(dt = Math.min(dt, .1), time += dt); return true }
   const go = () => { if (seen) calm.matches ? cb(0, time) : run(step) }
@@ -147,7 +152,7 @@ export const loop = (target, cb) => {
 
 /** A value with weight:  const s = spring(0, draw); s.to(1)  can be sent somewhere else at any moment. Numbers or arrays.
  *  Less damping lets it swing past the goal; heavy things should not. s.set(v) jumps. Reduced motion always jumps. */
-export const spring = (value, cb, { stiffness = 170, damping = 26, mass = 1 } = {}) => {
+const spring = (value, cb, { stiffness = 170, damping = 26, mass = 1 } = {}) => {
   let x = [value].flat(), goal = x, speed = x.map(() => 0), tiny
   const now = () => Array.isArray(value) ? [...x] : x[0]
   const step = (dt) => {
@@ -171,7 +176,7 @@ export const spring = (value, cb, { stiffness = 170, damping = 26, mass = 1 } = 
 
 /** cb(x, y) with the pointer inside the element from -1 to 1, eased, back to 0, 0 when it leaves. It never blocks scrolling.
  *  Only for a light response such as leaning or lighting: keyboards have no pointer, so nothing may depend on it. */
-export const pointer = (target, cb, { smooth = .3 } = {}) => {
+const pointer = (target, cb, { smooth = .3 } = {}) => {
   const el = one(target), stop = new AbortController(); let at = [0, 0], goal = at
   const step = (dt) => { at = jump || Math.hypot(goal[0] - at[0], goal[1] - at[1]) < 1e-3 ? goal : mix(at, goal, catchUp(dt, smooth)); cb(...at); return at !== goal }
   const to = (e) => {
@@ -188,7 +193,7 @@ export const pointer = (target, cb, { smooth = .3 } = {}) => {
  *  Page Up and Down, focus, and a spoken label and value. You draw the state in cb(value, by).
  *  axis: 'x', 'y' (up is more) or 'round' (around its middle, `turn` degrees from min to max).
  *  size: pixels of dragging from min to max. text: (value) => 'half open'. Style [data-held] and :focus-visible. */
-export const dial = (target, { min = 0, max = 100, step = 1, value = min, label, text, axis = 'x', size, turn = 270 } = {}, cb = () => {}) => {
+const dial = (target, { min = 0, max = 100, step = 1, value = min, label, text, axis = 'x', size, turn = 270 } = {}, cb = () => {}) => {
   const el = one(target), say = (what, v) => el.setAttribute('aria-' + what, v)
   let raw, shown, held
   const show = (v, by) => {
@@ -224,7 +229,7 @@ export const dial = (target, { min = 0, max = 100, step = 1, value = min, label,
  *  then f.draw(p) with p from 0 to 1, for example from track. It loads one picture first, then every 8th, 4th, 2nd, then all,
  *  and shows the nearest one it has. fit: 'cover' or 'contain'; focus: the point [x, y] of the picture that must stay visible.
  *  first: which picture to load first. Put the same picture behind the canvas as an <img>, so there is something without a script. */
-export const frames = (target, { count, src, fit = 'cover', focus = [.5, .5], first = 0 }) => {
+const frames = (target, { count, src, fit = 'cover', focus = [.5, .5], first = 0 }) => {
   const canvas = one(target), ink = canvas.getContext('2d'), files = new Map(), pics = new Map()
   const room = innerWidth < 700 ? 16 : 32 // all files stay in memory, but only this many unpacked pictures: a phone cannot hold 48 large ones
   const order = [first, ...[8, 4, 2, 1].flatMap((n) => Array.from({ length: Math.ceil(count / n) }, (_, i) => i * n))]
@@ -283,7 +288,7 @@ const cut = (text, granularity) => [...new Intl.Segmenter(root.lang || undefined
  *  text has --n (how many). Screen readers get the whole sentence once. The pieces stay visible: moving them is your job.
  *  Lines are cut again when the width changes, and the same array is filled again. pieces.undo() puts the original back.
  *  Letters keep their spacing; scripts with joined letters (Arabic, Hindi) are cut into words instead. */
-export const split = (target, by = 'words') => {
+const split = (target, by = 'words') => {
   const el = one(target); undos.get(el)?.()
   const original = [...el.childNodes], pieces = [], wide = () => el.getBoundingClientRect().width
   const back = getComputedStyle(el).direction === 'rtl', place = (r) => back ? -r.right : r.left
@@ -341,7 +346,7 @@ export const split = (target, by = 'words') => {
  *  For sorting, filtering, and a small thing that grows into a panel. The first argument is the container, or an array with
  *  the items. change() must alter the page at once. If it makes new elements, give them the same id or data-key as before.
  *  each: seconds of delay per item. A second call takes over from wherever things are now. */
-export const flip = (list, change, { time = .45, ease = 'ease-in-out', each = 0 } = {}) => {
+const flip = (list, change, { time = .45, ease = 'ease-in-out', each = 0 } = {}) => {
   const items = () => Array.isArray(list) ? list : [...one(list).children], key = (el) => el.dataset.key || el.id || el
   const old = new Map(items().map((el) => [key(el), el.getBoundingClientRect()])), focus = document.activeElement
   change()
@@ -359,9 +364,12 @@ export const flip = (list, change, { time = .45, ease = 'ease-in-out', each = 0 
 
 /** Changes the page through the browser's own view transition, or plainly where there is none. Name what should travel
  *  with the CSS property view-transition-name. */
-export const swap = (change) => {
+const swap = (change) => {
   if (!document.startViewTransition || calm.matches) return Promise.resolve(change())
   const t = document.startViewTransition(change)
   t.ready.catch(() => {})
   return t.finished
 }
+
+return { reduced, onReduced, settle, clamp, mix, ease, part, keys, track, once, loop, spring, pointer, dial, frames, split, flip, swap }
+})()

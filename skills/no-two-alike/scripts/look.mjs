@@ -64,6 +64,7 @@ function readArguments(argv) {
     else if (FLAGS.includes(key)) o[key] = true;
     else if (!VALUES.includes(key)) die(`There is no option --${key}. Try --help.`);
     else if (argv[i + 1] === undefined) die(`--${key} needs a value. Try --help.`);
+    else if (key === 'do' && o.do) o.do += '; ' + argv[++i];
     else o[key] = argv[++i];
   }
   return o;
@@ -101,8 +102,9 @@ async function address(target) {
   const root = dirname(file);
   const server = createServer(async (q, r) => {
     try {
-      const wanted = normalize(join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)));
-      if (!wanted.startsWith(root + sep)) throw new Error('outside');
+      const asked = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[\\/])+/, '');
+      // "../img/a.webp" arrives here as "/img/a.webp", so look one and two folders higher as well.
+      const wanted = [root, dirname(root), dirname(dirname(root))].map((r) => join(r, asked)).find((f) => existsSync(f)) || join(root, asked);
       const body = await readFile(wanted), type = TYPES[extname(wanted).slice(1).toLowerCase()] || 'application/octet-stream';
       const part = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || ''); // without this a video stays on its first picture
       if (part) {
@@ -720,7 +722,7 @@ function judgeMovement({ desktop: d, hands, calm, bare }, mode, add) {
     if (k?.order.length) add('look', 'keyboard', 'tabindex above 0 changes the order of the Tab key for the whole page', k.order);
     if (b?.empty.length) add('fix', 'nowhere', 'Links that go nowhere', b.empty);
     if (b?.nothing.length) add('look', 'silent', 'Buttons that do nothing when pressed', b.nothing);
-    if (t?.tried.length > 1 && t.dead.length === t.tried.length) add('look', 'pointer', 'No button or link answers the pointer', t.dead);
+    if (mode !== 'operate' && t?.tried.length > 1 && t.dead.length === t.tried.length) add('look', 'pointer', 'No button or link changes when the mouse is over it', t.dead);
   }
   if (calm?.unseen?.length) add('fix', 'calm', 'With reduced motion this text never appears', calm.unseen);
   if (calm?.itself?.length) add('fix', 'calm', 'With reduced motion this still moves by itself', calm.itself.map((x) => x.name));
@@ -902,11 +904,12 @@ async function filmPart(target, range) {
 
 // --share: the page or a card made for it as a picture for shared links.
 async function sharePicture(target, file) {
-  const { url } = await address(target), { ctx, page } = await visit(url, { w: 1200, h: 630, sharp: 2 });
+  const { url } = await address(target), { ctx, page, log } = await visit(url, { w: 1200, h: 630, sharp: 2 });
   const src = 'data:image/png;base64,' + (await page.screenshot()).toString('base64');
   await ctx.close();
   const small = await dark('shrink', src, 1200, 630, 290000);
   write(resolve(file), small);
+  for (const e of log.errors) console.log(`[fix] ${e}`);
   console.log(`${resolve(file)}  1200x630, ${weigh(statSync(resolve(file)).size)}. Open it: can you read it at the size of a stamp? Then add
 <meta property="og:image" content="https://.../${basename(file)}"> with the full address.`);
 }

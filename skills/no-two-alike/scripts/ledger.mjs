@@ -20,7 +20,7 @@ const fields = Object.keys(deck);
 const file = process.env.NTA_LEDGER || join(homedir(), '.no-two-alike', 'ledger.json');
 
 const PLANS = 6; // a new plan must differ from this many earlier builds
-const NEEDED = 7; // ... in at least this many of the ten fields
+const needed = (plan) => (plan.mode === 'operate' ? 5 : 7); // ... in at least this many of the ten fields. Controls may stay where hands expect them
 const FONTS = 12; // fonts are remembered for longer, because people notice them first
 const PAIRS = [['opening', 'ground'], ['movement', 'media'], ['opening', 'movement']]; // together these are most of what one sees
 const ALIKE = 13; // average colour distance per cell below which two first screens look alike at a glance
@@ -101,9 +101,9 @@ function compare(plan) {
   for (const b of past.slice(-PLANS)) {
     const same = fields.filter((f) => b[f] && norm(b[f]) === norm(plan[f]));
     const pair = PAIRS.find(([x, y]) => same.includes(x) && same.includes(y));
-    const fail = fields.length - same.length < NEEDED || pair;
+    const fail = fields.length - same.length < needed(plan) || pair;
     if (fail) ok = false;
-    if (same.length) console.log(`${fail ? 'TOO CLOSE' : 'ok       '}  ${b.name}${b.planned ? ' (being built now)' : ''}: same ${same.join(', ')}`);
+    if (same.length) console.log(`${fail ? 'TOO CLOSE' : 'ok       '}  ${b.name}${b.planned ? ' (being built now)' : ''}: same ${same.map((f) => `${f} (${plan[f]})`).join(', ')}`);
   }
   for (const b of past.slice(-FONTS)) {
     const font = plan.fonts.filter((x) => (b.fonts || []).map(norm).includes(norm(x)));

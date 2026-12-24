@@ -62,6 +62,6 @@ With `prefers-reduced-motion: reduce`, show the stops as still pictures or use a
 | A light answer to the pointer | `pointer(el, (x, y) => …)` |
 | Something that runs only while it is seen | `loop(el, dt => …)`, `once(el, start)` |
 
-Read the comment above a function before you use it. When the page is opened from the disk, browsers refuse `type="module"`, so put everything into one ordinary file: `npx esbuild page.js --bundle --minify --outfile=page.min.js`, and load it with `<script defer>`.
+Read the comment above a function before you use it. It is an ordinary script, so it also works when the page is opened from the disk: load `motion.js`, then your own script, and start that with `const { track, part, mix } = motion`.
 
 Work out the stops first, as still pictures you like. Then the way from one to the next. Give the page time to rest at each stop: a stretch of scroll in which nothing moves is what makes the next movement count.

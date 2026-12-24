@@ -1,5 +1,5 @@
 // Runs inside the browser, in every page look.mjs opens, before the page's own scripts (so that it can watch a canvas
-// from its first frame). It reads the page and does not change it. look.mjs calls it through window.__look.
+// from its first frame). It reads the page and does not change it (only mute() does, as the last step). look.mjs calls it through window.__look.
 //   1 helpers   2 waiting   3 what moves   4 what is wrong   5 pointer, keys and buttons   6 darkroom
 (() => {
   'use strict';

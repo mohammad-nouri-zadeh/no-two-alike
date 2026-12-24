@@ -96,7 +96,7 @@ Save `plan.json` next to the work (put it in `.gitignore` if the user does not w
 
 ```json
 {
-  "name": "short name of this build",
+  "name": "short name of this build", "mode": "persuade",
   "opening": "mid-action", "nav": "along-the-thread", "headline": "both-sides", "action": "plain-contact",
   "movement": "put-right", "flow": "one-scene", "ground": "mid-tone", "voice": "slab", "media": "drawing", "ending": "practical-facts",
   "fonts": ["Family One"],
