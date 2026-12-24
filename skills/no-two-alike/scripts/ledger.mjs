@@ -23,6 +23,7 @@ const PLANS = 6; // a new plan must differ from this many earlier builds
 const needed = (plan) => (plan.mode === 'operate' ? 5 : 7); // ... in at least this many of the ten fields. Controls may stay where hands expect them
 const FONTS = 12; // fonts are remembered for longer, because people notice them first
 const PAIRS = [['opening', 'ground'], ['movement', 'media'], ['opening', 'movement']]; // together these are most of what one sees
+const HIGH = 2; // the headline may be at the top when it was not there in this many earlier builds: at most one page in three
 const ALIKE = 13; // average colour distance per cell below which two first screens look alike at a glance
 
 const [cmd, ...rest] = process.argv.slice(2);
@@ -91,13 +92,32 @@ function doubts(plan) {
   if (plan.moment && !plan.thread && plan.movement !== 'state-answers') out.push('No thread: what is there on the first screen, still there on the last, and changed on the way?');
   if (!plan.facts?.length) out.push('No facts: list the exact things from the brief that must be on the page ("24 cm", "€140"), so that look.mjs can check them.');
   const worn = fields.filter((f) => deck[f].cards.find((c) => c.id === plan[f])?.worn);
+  const own = fields.filter((f) => norm(plan[f]).startsWith('own:'));
+  if (own.length > 3 && plan.mode !== 'operate') out.push(`${own.length} of the ten cards are your own (${own.join(', ')}). The deal is there to break your habits: swap three at most.`);
   if (worn.length) out.push(`${worn.map((f) => plan[f]).join(', ')}: a good idea that many generated pages now have. Keep it if the visitor would really hold that thing in their hand.`);
   return out;
 }
 
+// The headline's place is what people recognise first, and the top is where a model puts it when it does not think.
+const namesTop = (s) => /^top-|^own:.*\b(top|above|upper)\b/.test(norm(s).replace(/\bon top of\b/g, 'over'));
+const isHigh = (b) => (b.positions?.headline ? /^top\b/.test(b.positions.headline) : namesTop(b.headline));
+// Tools are left out: on a screen for getting things done, the state belongs where the eye starts.
+const highBefore = (plan) => load().filter((b) => !isSame(b, plan) && b.mode !== 'operate').slice(-HIGH).filter(isHigh).map((b) => `"${b.name}"`);
+
+function headlinePlan(plan) {
+  if (plan.mode === 'operate' || !namesTop(plan.headline)) return true;
+  if (norm(plan.headline).startsWith('own:')) {
+    console.log(`TOO USUAL  headline (${plan.headline}): the top is the usual place, not an idea of your own. Take the card that was dealt. If the brief asks for the top, write "top-left".`);
+    return false;
+  }
+  const before = highBefore(plan);
+  if (before.length) console.log(`TOO CLOSE  the headline is at the top again, as in ${before.join(' and ')}. At most one page in three.`);
+  return !before.length;
+}
+
 function compare(plan) {
   const past = load().filter((b) => !isSame(b, plan));
-  let ok = true;
+  let ok = headlinePlan(plan);
   for (const b of past.slice(-PLANS)) {
     const same = fields.filter((f) => b[f] && norm(b[f]) === norm(plan[f]));
     const pair = PAIRS.find(([x, y]) => same.includes(x) && same.includes(y));
@@ -130,6 +150,12 @@ function distance(a, b, mirrored) {
 
 function comparePictures(plan, look) {
   let ok = true;
+  // What the browser measured counts more than what the plan says.
+  if (plan.mode !== 'operate' && isHigh({ positions: look.positions })) {
+    const before = highBefore(plan);
+    if (before.length) { ok = false; console.log(`LOOKS ALIKE  the headline came out at the ${look.positions.headline}, and it is at the top in ${before.join(' and ')} too. At most one page in three.`); }
+    else if (!namesTop(plan.headline)) console.log(`think        the plan says headline "${plan.headline}", but it came out at the ${look.positions.headline}. Is that what you meant?`);
+  }
   const mine = look.fingerprint?.thumb;
   for (const b of load().filter((x) => !isSame(x, plan) && !x.planned).slice(-FONTS)) {
     const theirs = b.fingerprint?.thumb;

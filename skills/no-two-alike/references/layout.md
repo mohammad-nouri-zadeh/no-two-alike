@@ -20,6 +20,7 @@ desktop                                   phone
 
 ## Things that make a composition
 
+- **The headline is not always first.** High on the left is the usual place, and so is a line across the top. It can stand low, on the thing, beside it, behind it, or come after the picture has said the first thing. If it has to be at the top, something else on the screen must be bigger.
 - **One dominant.** Something takes at least half of the attention. Check it in the squint picture.
 - **The subject stands somewhere.** It stands on an edge, hangs from the top, lies on a surface, leans, comes in from outside. A thing that floats whole in the middle with equal space all round is what a generated picture looks like.
 - **Use the edges.** Let the frame cut the subject. What is outside makes it bigger.

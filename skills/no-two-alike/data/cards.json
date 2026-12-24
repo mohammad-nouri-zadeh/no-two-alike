@@ -47,7 +47,7 @@
       {"id": "bottom-right", "is": "Low on the right", "modes": ["persuade", "experience"]},
       {"id": "right-middle", "is": "Right of centre, level with the subject", "modes": ["persuade", "experience"]},
       {"id": "narrow-column", "is": "A narrow column of medium text that reads like a paragraph, not a slogan", "modes": ["persuade", "read", "experience"]},
-      {"id": "full-width", "is": "Across the whole width on one or two lines", "modes": ["persuade", "read", "experience"]},
+      {"id": "full-width", "is": "Across the whole width on one or two lines, through the middle or low, not along the top", "modes": ["persuade", "read", "experience"]},
       {"id": "on-the-thing", "is": "On the subject itself: a sign, a label, a lid, a page", "modes": ["persuade", "experience"]},
       {"id": "plain-title", "is": "A normal-size title that lets the content under it be the big thing", "modes": ["operate", "read", "persuade"]},
       {"id": "answer-first", "is": "The headline is the answer or the current state, written as a sentence", "modes": ["operate", "read", "persuade"]},

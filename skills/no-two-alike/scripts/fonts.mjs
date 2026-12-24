@@ -176,6 +176,14 @@ function playwright() {
   return null;
 }
 
+// Playwright's own browser, or the Chrome or Edge that is already installed. Null when there is none.
+async function startBrowser() {
+  const pw = playwright();
+  if (!pw) return null;
+  for (const channel of [undefined, 'chrome', 'msedge']) try { return await pw.chromium.launch({ channel }); } catch { /* try the next one */ }
+  return null;
+}
+
 async function proof() {
   const words = opt('words') || die('--words is your real headline. Placeholder words hide the problems.');
   const text = opt('text', 'The quick test: 1,284 items, €19.50, 07:30 to 18:45. Perché no? Il1 O0 rn m.');
@@ -191,9 +199,8 @@ async function proof() {
   const png = resolve(opt('out', 'proof.png')).replace(/\.html$/, '.png'), html = png.replace(/\.png$/, '') + '.html';
   writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Type proof</title>${found.map((a) => `<link rel="stylesheet" href="${a.url.replace(/&/g, '&amp;')}">`).join('')}
 <style>body{margin:0;font-synthesis:none;background:#fff;color:#111;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:28px 32px;border:1px solid #ddd;margin:-1px 0 0 -1px;overflow:hidden}p{margin:0 0 14px}.n{font:16px/1.4 sans-serif;color:#555}.d{font-size:64px;line-height:1.02;text-wrap:balance}.t{font-size:18px;line-height:1.5;max-width:60ch}.s{font-size:14px;line-height:1.5}</style>${rows.join('\n')}</html>\n`);
-  const pw = playwright();
-  if (!pw) { console.log(`Wrote ${html}. Take a screenshot of it and choose with your eyes.`); return; }
-  const browser = await pw.chromium.launch();
+  const browser = await startBrowser();
+  if (!browser) { console.log(`Wrote ${html}. Take a screenshot of it and choose with your eyes.`); return; }
   try {
     const page = await (await browser.newContext({ viewport: { width: 1400, height: 900 }, ignoreHTTPSErrors: !!process.env.HTTPS_PROXY })).newPage();
     await page.goto(pathToFileURL(html).href, { waitUntil: 'load' });
@@ -255,11 +262,10 @@ async function bring() {
 
 // A system font stretched to the measure of the web font. Text keeps its place when the real one arrives.
 async function standIns(fonts, css) {
-  const pw = playwright();
-  if (!pw) return '';
+  const browser = await startBrowser();
+  if (!browser) return '';
   const all = await tags();
   const serif = Object.fromEntries(fonts.map((f) => [f, Object.keys(all.get(f) || {}).some((k) => /^\/(Serif|Slab)\//.test(k))]));
-  const browser = await pw.chromium.launch();
   try {
     const page = await browser.newPage();
     const html = join(css, '..', '.measure.html');

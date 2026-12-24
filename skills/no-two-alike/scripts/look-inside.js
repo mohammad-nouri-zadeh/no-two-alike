@@ -800,7 +800,9 @@
     return { open, closed };
   };
   // How many characters can be seen right now, anywhere on the page. Works with JavaScript switched off.
-  look.legible = () => texts().reduce((n, x) => n + x.t.length, 0);
+  // A <noscript> is only drawn in that case, and then it counts: it can hold the whole content as plain text.
+  look.legible = (scriptOff) => texts().reduce((n, x) => n + x.t.length, 0) +
+    (scriptOff ? [...document.querySelectorAll('noscript')].reduce((n, el) => n + (el.getClientRects().length ? allText(el).length : 0), 0) : 0);
 
   // What the browser itself has measured. `from` is a time: only what happened after it counts.
   const entries = {};

@@ -574,7 +574,7 @@ async function withoutScript(url, r) {
   const { ctx, page } = await visit(url, { ...DESKTOP, script: false });
   await pause(300);
   await page.evaluate(INSIDE);
-  r.legible = await ask(page, 'legible');
+  r.legible = await ask(page, 'legible', true);
   await ctx.close();
 }
 

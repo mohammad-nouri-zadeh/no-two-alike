@@ -53,7 +53,7 @@ You cannot be random on purpose: asked for something unusual, a model gives the 
 node <skill>/scripts/ledger.mjs deal --mode persuade
 ```
 
-It gives three hands of ten cards (opening, menu, headline position, main action, movement, page flow, ground, type voice, pictures, ending), without the usual habits and without what you used in your last builds. Chance also names one hand: work out how this subject would look with it before you judge it. Swap up to three cards (all of them are in [data/cards.json](data/cards.json)) when the brief gives a reason. "It feels safer" is not one. For *operate* screens, keep controls where people expect them and spend the freedom on how the main information is shown.
+It gives three hands of ten cards (opening, menu, headline position, main action, movement, page flow, ground, type voice, pictures, ending), without the usual habits and without what you used in your last builds. Chance also names one hand: work out how this subject would look with it before you judge it. Swap up to three cards (all of them are in [data/cards.json](data/cards.json)) when the brief gives a reason. "It feels safer" is not one. The headline is the card you will want to swap for the top left without noticing, and it is the one people recognise first. Outside *operate* screens at most one page in three has it at the top, and the script checks that in the plan and in the picture. For *operate* screens, keep controls where people expect them and spend the freedom on how the main information is shown.
 
 Read [references/layout.md](references/layout.md) for how to compose from the cards.
 
@@ -105,13 +105,13 @@ Save `plan.json` next to the work (put it in `.gitignore` if the user does not w
 }
 ```
 
-A value is a card id, or `"own: …"` for your own idea. Then:
+A value is a card id, or `"own: …"` for your own idea, in three fields at most. Then:
 
 ```sh
 node <skill>/scripts/ledger.mjs check plan.json
 ```
 
-If it says TOO CLOSE, change the plan, not the wording. Then ask yourself: with the logo swapped, could this page belong to a competitor? If yes, the idea is still too thin.
+If it says TOO CLOSE or TOO USUAL, change the plan, not the wording. Then ask yourself: with the logo swapped, could this page belong to a competitor? If yes, the idea is still too thin.
 
 ## Make
 
@@ -144,6 +144,8 @@ Then **open the pictures**. The script cannot see ugly. Ask in this order:
 6. At full size, and once more after pressing the main controls (`--do`): overlaps, cut words, something pushed out of the screen, a bump in a curve, an object floating over its shadow, a control you cannot read on its background, a picture that looks raw?
 7. The brief again, next to the pictures: is every fact there, and does the thing look the way it was described? If the brief says a round glass ball, a handsome dome is wrong.
 
+Run `node <skill>/scripts/ledger.mjs check plan.json --look look/look.json` after the first round, while the layout can still move: it compares what the browser measured with your earlier builds.
+
 Repeat until a round finds nothing serious. Expect two or three rounds.
 
 ## Judge
@@ -159,7 +161,7 @@ Read [references/finish.md](references/finish.md) and go through it: the first s
 ### 12. Remember it, and tell the user
 
 ```sh
-node <skill>/scripts/ledger.mjs check plan.json --look look/look.json   # does the picture repeat an earlier build?
+node <skill>/scripts/ledger.mjs check plan.json --look look/look.json   # once more, with the finished page
 node <skill>/scripts/ledger.mjs add   plan.json --look look/look.json
 ```
 
