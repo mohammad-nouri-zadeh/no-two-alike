@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The eyes: opens a finished page in a real browser, photographs it and measures what cannot be seen in the code.
-// `node look.mjs --help` explains everything. The part that runs inside the page is look/inside.js.
+// `node look.mjs --help` explains everything. The part that runs inside the page is look-inside.js.
 // Needs Playwright: npm i -D playwright && npx playwright install chromium
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -130,7 +130,7 @@ function findPlaywright() {
   return die('Playwright is missing. Run: npm i -D playwright && npx playwright install chromium');
 }
 
-const INSIDE = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'look', 'inside.js'), 'utf8');
+const INSIDE = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'look-inside.js'), 'utf8');
 // Without a graphics card, WebGL has to be drawn by the processor. It is slow, but it is there.
 const START = o['chromium-args']?.split(' ') || ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 let browser;
