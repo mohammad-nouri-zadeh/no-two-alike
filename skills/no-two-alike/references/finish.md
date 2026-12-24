@@ -11,7 +11,7 @@ The last tenth is where a page stops looking generated. Go through this when the
 ## The pictures (eye)
 
 - One light direction and one treatment on the whole page. Photos, drawings and renders from different worlds look like three websites.
-- No picture straight out of a renderer. Give it a grade, a little grain, or a print treatment: `scripts/blender/treat.py`.
+- No picture straight out of a renderer. Give it a grade, a little grain, or a print treatment with `scripts/blender/treat.py` (see [media.md](media.md)).
 - Edges of cut-outs at 100%: no halo, no grey fringe, no shadow that ends in a straight line.
 - Large gradients show stripes. A little grain hides them.
 - Sharp at double density, and not more than twice as large as shown.

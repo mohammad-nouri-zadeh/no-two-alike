@@ -117,7 +117,7 @@ If it says TOO CLOSE, change the plan, not the wording. Then ask yourself: with 
 
 ### 8. Build the hardest part first
 
-- **Start with the moment,** alone, with the real object and rough light: first its stops as still pictures, then the movement between them. If it does not work now, no amount of layout will save it, and you still have time for another idea. For movement read [references/motion.md](references/motion.md); `scripts/page/` has the plumbing for scroll, springs, dials, frame sequences and live 3D, so spend your time on the picture.
+- **Start with the moment,** alone, with the real object and rough light: first its stops as still pictures, then the movement between them. If it does not work now, no amount of layout will save it, and you still have time for another idea. For movement read [references/motion.md](references/motion.md); `scripts/page/` has the plumbing for scroll, springs, dials, rendered frames and moving letters, so spend your time on the picture. For objects and light read [references/3d.md](references/3d.md).
 - **For a showpiece, build three first screens** that differ in kind, not in colour. Rough is fine, but use the real headline, the real font and a real picture. Put them side by side (`look.mjs --compare a.html b.html c.html`) and keep the one that you would still remember tomorrow.
 - Set colours, sizes and spacing as tokens before components. Take colours from the subject's materials and light. Give each strong colour one job.
 - Use few text sizes, far apart. Body text 16px or more, nothing under 14px except legal text and dense tables, and never under 12px.

@@ -31,14 +31,14 @@ const frame = (now) => {
 const catchUp = (dt, time) => jump || !(time > 0) ? 1 : 1 - Math.exp(-3 * dt / time) // share of the remaining way to go in this frame
 
 // For tools that photograph the page: window.__settle() makes everything that is still on its way arrive at once and
-// resolves when it is drawn. stage.js adds itself to the same list and goes last, because scroll moves the camera.
+// resolves when it is drawn. A 3D scene of yours can join: window.__settlers.scene = async () => { jump there and draw }.
 const waiting = window.__settlers ??= {}
 export const settle = window.__settle ??= async () => { for (const name of Object.keys(waiting).sort()) await waiting[name]() }
 waiting.motion = async () => {
   document.getAnimations().forEach((a) => a.id === 'flip' && a.finish())
   jump = true
   try { if (tracks.size) jobs.add(follow); for (const job of [...jobs]) if (!job(0)) jobs.delete(job) } finally { jump = false }
-  if (!waiting.stage) await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok)))
+  if (!waiting.scene) await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok)))
 }
 
 export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))

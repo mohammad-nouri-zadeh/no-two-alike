@@ -46,7 +46,14 @@ Photos, line drawings and glossy 3D on the same page look like three websites. G
 - **Grade** it: a tint in the shadows, another in the light, the contrast you want, a little grain. Do this to every picture, with the same settings.
 - **Or print** it: halftone, two inks, dither, engraving, cut paper, blueprint. A treatment suits a page when the subject has a history with it (a fishmonger's price list, a railway poster, a lab report), when the pictures come from different sources, or when a model is good but not good enough to look real.
 
-`scripts/blender/treat.py` does both, for renders and for photos. The inks and the paper come from the page's own colours.
+`scripts/blender/treat.py` does both, for renders and for photos. The inks and the paper come from the page's own colours:
+
+```sh
+python treat.py grade *.webp --to pictures --shadows "#16302c" --lights "#ffe7c2" --contrast 0.2
+python treat.py print *.webp --to pictures --inks "#1d3f73,#f0533a" --paper "#f3ecdc" --screen dots --size 6
+```
+
+`--like other.webp` borrows the colours of another picture. The screens are dots (newspaper), lines (engraving), grain (stone print) and pixels. Halftone has itself become a habit of generated pages: use it when the subject was really printed that way.
 
 ## Icons
 

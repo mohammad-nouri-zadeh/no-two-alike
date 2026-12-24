@@ -44,3 +44,24 @@ Fade-up on every section, cards that grow on hover, a glow or a dot that follows
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce`, show the stops as still pictures or use a short fade. All the words and choices stay. Test it.
+
+## motion.js
+
+`scripts/page/motion.js` holds the parts that are easy to get wrong: interruption, keyboard, reduced motion, slow phones, leaving the screen. It has no look of its own. Copy it next to the page.
+
+| You want | Use |
+|---|---|
+| A value that follows the scroll | `track('.scene', p => …)`, 0 to 1, also written on the element as `--p` for CSS. `smooth` lets heavy things lag |
+| A scene that stays while the page scrolls | A tall wrapper with a `position: sticky` box in it, and `track(wrapper, draw, { start: 'top top', end: 'bottom bottom' })` |
+| Several movements inside one progress | `part(p, .2, .5)` gives 0 to 1 for that stretch; `keys(p, [[0, 10], [.4, 80], [1, 30]])` goes through stops; `mix(a, b, t)` |
+| Something with weight | `const s = spring(0, draw); s.to(1)`. It can be sent elsewhere at any time |
+| A thing the visitor turns, tilts or pulls | `dial(el, { min, max, step, label, text, axis }, draw)`: drag, arrow keys, focus and a spoken value |
+| Rendered frames | `const f = frames(canvas, { count, src: i => `turn/${i}.webp` }); f.draw(p)` |
+| Letters or lines that move | `split('h1', 'chars')`; each piece has `--i`, and the sentence is still read aloud as one |
+| Things that change place | `flip('.list', () => reorder())`, or `swap(() => change())` for the browser's own transition |
+| A light answer to the pointer | `pointer(el, (x, y) => …)` |
+| Something that runs only while it is seen | `loop(el, dt => …)`, `once(el, start)` |
+
+Read the comment above a function before you use it. When the page is opened from the disk, browsers refuse `type="module"`, so put everything into one ordinary file: `npx esbuild page.js --bundle --minify --outfile=page.min.js`, and load it with `<script defer>`.
+
+Work out the stops first, as still pictures you like. Then the way from one to the next. Give the page time to rest at each stop: a stretch of scroll in which nothing moves is what makes the next movement count.
