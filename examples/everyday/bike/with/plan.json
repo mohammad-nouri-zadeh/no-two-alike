@@ -1,7 +1,11 @@
 {
-  "name": "officina-ruota-job-tag",
-  "opening": "trade-document", "nav": "contents-list", "headline": "on-the-thing", "action": "fixed-low",
-  "flow": "day-order", "ground": "pale-tint", "voice": "superellipse", "media": "own: code-drawn bicycle that marks the ticked part", "ending": "practical-facts",
-  "fonts": ["Saira"],
-  "signature": "A workshop job tag wired to the handlebar; ticking a repair on it circles that part of the bike in grease pencil."
+ "name": "Officina Ruota, the blue rail",
+ "opening": "own: a whole bicycle across the screen, standing at the blue rail, with each repair priced on the part it mends",
+ "nav": "on-the-object", "headline": "own: top left, above the bicycle", "action": "on-the-subject",
+ "movement": "put-right", "flow": "own: four screens, each resting on the blue rail", "ground": "pale-tint",
+ "voice": "own: a wide-to-narrow grotesque", "media": "drawing", "ending": "practical-facts",
+ "fonts": ["Bricolage Grotesque"],
+ "moment": "The visitor presses a broken part of the bike; it goes wrong, is put right, and the price and ready time add up.",
+ "thread": "The blue rail: the bike stands at it, the night drop-off locks to it, the loan bikes wait at it, the address hangs on it.",
+ "facts": ["€9","€15","€18","€20","€65","two days","10:00","8:30","18:30","Tuesday","Saturday","Elena","Karim","Via dell'Esempio 14","Pavia","0382 000 000","blue rail","letterbox","four","free","parts"]
 }

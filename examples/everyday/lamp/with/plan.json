@@ -1,7 +1,4 @@
-{
-  "name": "chicco-lamp",
-  "opening": "working-tool", "nav": "at-the-end", "headline": "bottom-right", "action": "inside-the-tool",
-  "flow": "pinned-and-passing", "ground": "two-grounds", "voice": "wide", "media": "modelled-still", "ending": "practical-facts",
-  "fonts": ["Pathway Extreme"],
-  "signature": "Tilt the glass head and its real light swings from the ceiling round to the wall and table"
-}
+{"name":"chicco-lamp","opening":"own: a lit evening room, headline across the top, the head tips once by itself",
+"nav":"at-the-end","headline":"full-width","action":"at-the-decision","movement":"answers-the-hand","flow":"own: evening, daylight, night, order","ground":"turns-on-the-way","voice":"plain-grotesque","media":"own: Blender renders, 13 tilt angles","ending":"object-changed",
+"fonts":["Mozilla Headline"],"moment":"The visitor tilts the head and the light moves across the wall.","thread":"The chosen angle and finish stay with the lamp down to the order.",
+"facts":["24 cm","11 cm","900 g","30 hours","8 hours","3 hours","USB-C","2700 K","€140","3 days","30 days","Brescia"]}
