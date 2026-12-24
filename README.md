@@ -15,13 +15,13 @@ Same brief, same model, same plain request: *"Make the web page described in bri
 | Without the skill | With the skill |
 |---|---|
 | **A bicycle repair shop** ([brief](examples/briefs/bike.md)) | |
-| [![Cream page, headline top left, a price table and boxes](pictures/everyday-bike-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/bike/without/) | [![A drawn bicycle with a repair tag tied to its handlebar, where you tick what is broken](pictures/everyday-bike-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/bike/with/) |
+| [![Cream page, headline top left, a price table and boxes](pictures/everyday-bike-without.webp)](examples/everyday/bike/without) | [![A drawn bicycle with a repair tag tied to its handlebar, where you tick what is broken](pictures/everyday-bike-with.webp)](examples/everyday/bike/with) |
 | **A screen for two bakers at 4 in the morning** ([brief](examples/briefs/bakery.md)) | |
-| [![Dark dashboard with rounded panels](pictures/everyday-bakery-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/bakery/without/?time=05:24) | [![Two oven shapes that empty as the bake runs out, with very large numbers](pictures/everyday-bakery-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/bakery/with/?now=05:24&demo=mid) |
+| [![Dark dashboard with rounded panels](pictures/everyday-bakery-without.webp)](examples/everyday/bakery/without) | [![Two oven shapes that empty as the bake runs out, with very large numbers](pictures/everyday-bakery-with.webp)](examples/everyday/bakery/with) |
 | **A small table lamp** ([brief](examples/briefs/lamp.md)) | |
-| [![Dark page, serif headline on the left, lamp in a panel on the right](pictures/everyday-lamp-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/lamp/without/) | [![Full-screen evening scene with the lamp, a slider that tilts it, and the headline at the bottom right](pictures/everyday-lamp-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/everyday/lamp/with/) |
+| [![Dark page, serif headline on the left, lamp in a panel on the right](pictures/everyday-lamp-without.webp)](examples/everyday/lamp/without) | [![Full-screen evening scene with the lamp, a slider that tilts it, and the headline at the bottom right](pictures/everyday-lamp-with.webp)](examples/everyday/lamp/with) |
 
-Click a picture to open the working page. Phone pictures are in [pictures](pictures).
+Click a picture for the page's code. To use the pages, download the repository, run `npx serve examples` in it and open the address it prints. For the bakery at 5:24 in the morning, add `?now=05:24&demo=mid` to the page with the skill and `?time=05:24` to the one without. Phone pictures are in [pictures](pictures).
 
 The skill costs time. The bicycle and bakery pages used about 120,000 tokens with it and about 80,000 without, and took 4 to 8 minutes instead of half a minute to 4. The lamp took 160,000 tokens and 33 minutes, against 81,000 and about one minute, because the skill sent the agent to Blender to model it. It is also the weakest of the three: the brief asks for a round glass head and the model has a flat dome. The skill now tells the agent to hold the first test picture against the brief.
 
@@ -31,9 +31,9 @@ We also ran the same briefs with a stronger model and a stronger request: *"Make
 
 | Without the skill | With the skill |
 |---|---|
-| [![](pictures/pushed-bike-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/bike/without/) | [![](pictures/pushed-bike-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/bike/with/) |
-| [![](pictures/pushed-bakery-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/bakery/without/) | [![](pictures/pushed-bakery-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/bakery/with/?now=04:20) |
-| [![](pictures/pushed-lamp-without.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/lamp/without/) | [![](pictures/pushed-lamp-with.webp)](https://mohammad-nouri-zadeh.github.io/no-two-alike/examples/pushed/lamp/with/) |
+| [![](pictures/pushed-bike-without.webp)](examples/pushed/bike/without) | [![](pictures/pushed-bike-with.webp)](examples/pushed/bike/with) |
+| [![](pictures/pushed-bakery-without.webp)](examples/pushed/bakery/without) | [![](pictures/pushed-bakery-with.webp)](examples/pushed/bakery/with) |
+| [![](pictures/pushed-lamp-without.webp)](examples/pushed/lamp/without) | [![](pictures/pushed-lamp-with.webp)](examples/pushed/lamp/with) |
 
 So the skill matters most for everyday requests. With a strong model and a careful request it changes the layout and the habits more than the level. The bicycle pair is why step 1 now asks for two more ideas after the first clever one.
 
