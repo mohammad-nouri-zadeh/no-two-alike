@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicco — a small lamp that looks where you want</title>
+<meta name="description" content="A rechargeable table lamp with an opal glass head that tilts from straight up to fully sideways. €140, made near Brescia.">
+<style>
+:root{--bg:#171310;--ink:#f3ece0;--soft:#b9ad9c;--paper:#efe8dc;--dark:#221c17;--warm:#ffb45c;--line:#ffffff22}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}h2{font-size:clamp(1.9rem,4vw,2.8rem)}h3{font-size:1.35rem}
+p{margin:0 0 1em}
+.wrap{max-width:1140px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.logo{font:italic 1.7rem Georgia,serif}
+a{color:inherit}
+.btn{display:inline-block;background:var(--warm);color:#201509;border:0;border-radius:99px;padding:13px 26px;font:600 1rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.small{padding:8px 18px;font-size:.92rem}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:center;padding-block:10px 70px}
+.lede{font-size:1.18rem;color:var(--soft)}
+.price{font:2rem Georgia,serif;margin-right:18px;vertical-align:middle}
+.note{font-size:.88rem;color:var(--soft);margin-top:12px}
+.stage{border-radius:22px;overflow:hidden;background:#0f0c0a;border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#head{cursor:grab;touch-action:none}#head:active{cursor:grabbing}
+#base{cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#base:focus{outline:none}#base:focus-visible .ring{stroke:var(--warm);stroke-width:4}
+.controls{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row label{min-width:78px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--warm)}
+output{min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.chip{background:none;color:var(--ink);border:1px solid #ffffff44;border-radius:99px;padding:6px 15px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+section{padding-block:76px}
+.light{background:var(--paper);color:var(--dark)}
+.light p.sub,.light figcaption p{color:#5d5246}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;border-radius:16px;background:#14100d;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.big{font:clamp(3rem,7vw,5rem)/1 Georgia,serif;color:var(--warm)}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:28px;margin-top:26px;justify-content:start}
+.stats span{display:block;color:var(--soft);font-size:.92rem;margin-top:6px}
+.finishes button{background:none;border:2px solid transparent;border-radius:20px;padding:8px;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.finishes button[aria-pressed=true]{border-color:var(--dark)}
+.finishes svg{display:block;width:100%;height:auto;background:#e2d8c8;border-radius:13px;margin-bottom:8px}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;text-align:right}
+#buy{text-align:center;border-top:1px solid var(--line)}
+#buy ul{list-style:none;padding:0;color:var(--soft)}
+dialog{background:var(--paper);color:var(--dark);border:0;border-radius:18px;padding:30px;max-width:420px}
+dialog::backdrop{background:#000a}
+footer{padding-block:30px;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.finishes.three{grid-template-columns:repeat(3,1fr);gap:8px}.finishes button{padding:3px;font-size:.85rem}}
+</style>
+</head>
+<body>
+
+<header class="wrap"><div class="logo">Chicco</div><a class="btn small" href="#buy">Buy · €140</a></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Point the light where the evening is.</h1>
+    <p class="lede">Chicco is a small rechargeable table lamp. Its round opal glass head sits on a ball joint, so it can look straight up, fully sideways, or anywhere between.</p>
+    <p><span class="price">€140</span><a class="btn" href="#buy">Get Chicco</a></p>
+    <p class="note">Delivered in Italy in 3 days · 30 days to send it back<br>Made in a workshop near Brescia</p>
+  </div>
+
+  <div>
+    <div class="stage">
+      <svg id="scene" viewBox="0 0 800 640" role="group" aria-label="Interactive drawing of the Chicco lamp on a table"></svg>
+      <div class="controls">
+        <div class="row">
+          <label for="tilt">Tilt</label>
+          <input id="tilt" type="range" min="0" max="90" value="0">
+          <output id="tiltOut" for="tilt">0°</output>
+        </div>
+        <div class="row">
+          <button class="chip" data-angle="0">Straight up</button>
+          <button class="chip" data-angle="45">Halfway</button>
+          <button class="chip" data-angle="90">Sideways</button>
+        </div>
+        <div class="row">
+          <label for="dim">Light</label>
+          <input id="dim" type="range" min="15" max="100" value="80">
+          <button class="chip" id="power" aria-pressed="true">On</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Drag the glass head to tilt it. Tap the base to switch on or off, hold it to dim.<br>This is a drawing: Chicco is new and has not been photographed yet.</p>
+  </div>
+</div>
+
+<section class="light">
+  <div class="wrap">
+    <h2>One joint, the whole room</h2>
+    <p class="sub">Move the head with your hand. The light follows.</p>
+    <div class="three">
+      <figure><svg class="pose" data-angle="0" viewBox="80 0 640 600" aria-label="Head pointing straight up"></svg>
+        <figcaption><h3>Up, for the room</h3><p>The light rises to the ceiling and comes back soft. For dinner, talk, or a film.</p></figcaption></figure>
+      <figure><svg class="pose" data-angle="45" viewBox="80 0 640 600" aria-label="Head tilted halfway"></svg>
+        <figcaption><h3>Halfway, for company</h3><p>Lean it towards the armchair or the middle of the table, and the light goes where you are.</p></figcaption></figure>
+      <figure><svg class="pose" data-angle="90" viewBox="80 0 640 600" aria-label="Head turned fully sideways"></svg>
+        <figcaption><h3>Sideways, for the wall</h3><p>Turn it to the wall for a warm round glow, or aim it across the desk.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>No switch to look for</h2>
+      <p><strong>Touch</strong> the base to turn it on. <strong>Hold</strong> to dim. That is all there is to learn, and you can do it half asleep.</p>
+      <p>The light is a warm 2700&nbsp;K, the colour of an evening at home.</p>
+    </div>
+    <div>
+      <h2>No cable on the table</h2>
+      <p>Carry it to the terrace, the bedside or the far end of the sofa. Charge it by USB-C when it needs it.</p>
+      <div class="stats">
+        <div><div class="big">30</div><span>hours on low</span></div>
+        <div><div class="big">8</div><span>hours on full</span></div>
+        <div><div class="big">3</div><span>hours to charge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2>Three finishes</h2>
+    <p class="sub">Choose one; the drawing at the top changes with it.</p>
+    <div class="three finishes" id="finishes"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Small, and it stays put</h2>
+      <p>At 24&nbsp;cm it fits on a shelf or a bedside table. The round base is heavy for its size: the whole lamp weighs 900&nbsp;g, so it sits firmly while you move the head.</p>
+    </div>
+    <dl>
+      <div><dt>Height</dt><dd>24 cm</dd></div>
+      <div><dt>Base</dt><dd>11 cm wide</dd></div>
+      <div><dt>Weight</dt><dd>900 g</dd></div>
+      <div><dt>Head</dt><dd>Opal glass, on a ball joint</dd></div>
+      <div><dt>Stem</dt><dd>Aluminium</dd></div>
+      <div><dt>Light</dt><dd>Warm, 2700 K, dimmable</dd></div>
+      <div><dt>Battery</dt><dd>30 h low · 8 h full</dd></div>
+      <div><dt>Charging</dt><dd>USB-C, 3 hours</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>Chicco, in <span id="chosen">raw aluminium</span></h2>
+    <p class="big">€140</p>
+    <ul><li>Delivered in Italy in 3 days</li><li>30 days to send it back</li><li>Made in a workshop near Brescia</li></ul>
+    <button class="btn" id="order">Order Chicco</button>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Chicco · Drawings are illustrations, not photographs.</footer>
+
+<dialog id="dlg">
+  <h3>Ordering is not open on this page yet</h3>
+  <p>You chose Chicco in <strong id="dlgFinish"></strong>, €140. Nothing has been ordered or charged.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+const FINISHES={
+  aluminium:{name:"raw aluminium",label:"Raw aluminium",c:["#6f7173","#e4e5e4","#8d9092"]},
+  green:{name:"dark green",label:"Dark green",c:["#122a20","#3f6a54","#17352a"]},
+  brick:{name:"brick red",label:"Brick red",c:["#5e2418","#b95a43","#76301f"]}
+};
+const PY=270; // ball joint; 20 units = 1 cm, table at y=540
+
+function lamp(id,finish){
+  const c=FINISHES[finish].c;
+  return `<defs>
+   <linearGradient id="${id}m"><stop offset="0" stop-color="${c[0]}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
+   <radialGradient id="${id}g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#ffe4b5"/><stop offset="1" stop-color="#f3b566"/></radialGradient>
+   <radialGradient id="${id}l"><stop offset="0" stop-color="#ffc47a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff9f45" stop-opacity=".35"/><stop offset="1" stop-color="#ff8c2e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="-200" y="-100" width="1200" height="800" fill="#17120f"/>
+  <circle class="wall" r="340" fill="url(#${id}l)"/>
+  <rect x="-200" y="540" width="1200" height="200" fill="#2b1f17"/>
+  <ellipse class="pool" cy="548" rx="260" ry="42" fill="url(#${id}l)"/>
+  <ellipse cx="400" cy="541" rx="122" ry="10" fill="#000" opacity=".5"/>
+  <g class="base">
+    <path class="ring" d="M290 514 Q290 500 320 500 H480 Q510 500 510 514 V528 Q510 540 494 540 H306 Q290 540 290 528 Z" fill="url(#${id}m)"/>
+    <ellipse cx="400" cy="506" rx="96" ry="4" fill="#fff" opacity=".16"/>
+  </g>
+  <rect x="391" y="${PY}" width="18" height="232" fill="url(#${id}m)"/>
+  <g class="head">
+    <g class="glow"><ellipse cx="0" cy="-170" rx="175" ry="190" fill="url(#${id}l)"/></g>
+    <path d="M-54 -48 A90 90 0 1 1 54 -48 Z" fill="#8d877d"/>
+    <path class="lit" d="M-54 -48 A90 90 0 1 1 54 -48 Z" fill="url(#${id}g)"/>
+    <path d="M-60 -54 H60 C55 -22 30 -6 0 -6 S-55 -22 -60 -54 Z" fill="url(#${id}m)"/>
+  </g>
+  <circle cx="400" cy="${PY}" r="17" fill="url(#${id}m)" stroke="#0005"/>`;
+}
+function pose(svg,angle,level){
+  const a=angle*Math.PI/180, q=s=>svg.querySelector(s);
+  q(".head").setAttribute("transform",`translate(400 ${PY}) rotate(${angle})`);
+  q(".wall").setAttribute("cx",400+Math.sin(a)*260);
+  q(".wall").setAttribute("cy",PY-Math.cos(a)*260);
+  q(".wall").setAttribute("opacity",level*.75);
+  q(".pool").setAttribute("cx",400+Math.sin(a)*170);
+  q(".pool").setAttribute("opacity",level*(.3+.5*Math.sin(a)));
+  q(".glow").setAttribute("opacity",level);
+  q(".lit").setAttribute("opacity",level?.35+.65*level:0);
+}
+
+const $=s=>document.querySelector(s), scene=$("#scene"), tilt=$("#tilt"), dim=$("#dim"), power=$("#power");
+let angle=0, on=true, level=.8, finish="aluminium", anim=0;
+
+function render(){
+  const a=Math.round(angle);
+  pose(scene,angle,on?level:0);
+  tilt.value=a; $("#tiltOut").textContent=a+"°";
+  dim.value=Math.round(level*100);
+  power.textContent=on?"On":"Off"; power.setAttribute("aria-pressed",on);
+  document.querySelectorAll("[data-angle].chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.angle===a));
+}
+function glide(to){
+  cancelAnimationFrame(anim);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){angle=to;return render();}
+  const from=angle,t0=performance.now();
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700));angle=from+(to-from)*(1-Math.pow(1-k,3));render();if(k<1)anim=requestAnimationFrame(step);};
+  anim=requestAnimationFrame(step);
+}
+
+function drawScene(){
+  scene.innerHTML=lamp("s",finish);
+  const head=scene.querySelector(".head"), base=scene.querySelector(".base");
+  head.id="head"; base.id="base";
+  scene.querySelector(".glow").style.pointerEvents="none";
+  base.setAttribute("tabindex","0"); base.setAttribute("role","button");
+  base.setAttribute("aria-label","Lamp base: press to switch, hold to dim");
+
+  let dragging=false;
+  head.addEventListener("pointerdown",e=>{dragging=true;cancelAnimationFrame(anim);head.setPointerCapture(e.pointerId);e.preventDefault();});
+  head.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse());
+    const d=Math.atan2(p.x-400,PY-p.y)*180/Math.PI;
+    angle=Math.max(0,Math.min(90,d));render();
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(n=>head.addEventListener(n,()=>dragging=false));
+
+  // touch to switch, hold to dim (direction alternates each hold)
+  let wait,ramp,held=false,down=false;
+  const press=()=>{if(down)return;down=true;held=false;
+    wait=setTimeout(()=>{held=true;if(!on){on=true;level=.15;dir=1;}
+      if(level>=1)dir=-1;if(level<=.15)dir=1;
+      ramp=setInterval(()=>{level=Math.max(.15,Math.min(1,level+dir*.02));render();},40);},350);};
+  const release=cancelled=>{if(!down)return;down=false;clearTimeout(wait);clearInterval(ramp);
+    if(held)dir=-dir;else if(!cancelled){on=!on;render();}};
+  base.addEventListener("pointerdown",e=>{if(e.button)return;base.setPointerCapture(e.pointerId);press();});
+  base.addEventListener("pointerup",()=>release(false));
+  base.addEventListener("pointercancel",()=>release(true));
+  base.addEventListener("contextmenu",e=>e.preventDefault());
+  base.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press();}});
+  base.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")release(false);});
+  base.addEventListener("blur",()=>release(true));
+  render();
+}
+let dir=-1;
+
+tilt.addEventListener("input",()=>{cancelAnimationFrame(anim);angle=+tilt.value;render();});
+dim.addEventListener("input",()=>{level=dim.value/100;on=true;render();});
+power.addEventListener("click",()=>{on=!on;render();});
+document.querySelectorAll(".chip[data-angle]").forEach(b=>b.addEventListener("click",()=>glide(+b.dataset.angle)));
+
+document.querySelectorAll(".pose").forEach((s,i)=>{s.setAttribute("role","img");s.innerHTML=lamp("p"+i,"aluminium");pose(s,+s.dataset.angle,.9);});
+
+const box=$("#finishes");
+for(const [key,f] of Object.entries(FINISHES)){
+  const b=document.createElement("button");
+  b.type="button";b.setAttribute("aria-pressed",key===finish);
+  b.innerHTML=`<svg viewBox="250 40 300 520" aria-hidden="true">${lamp("f"+key,key)}</svg>${f.label}`;
+  const s=b.querySelector("svg");pose(s,25,.9);
+  // plain backdrop so the true colour reads
+  s.querySelectorAll("rect[x='-200'],.wall,.pool,.glow").forEach(n=>n.remove());
+  b.addEventListener("click",()=>{
+    finish=key;
+    box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $("#chosen").textContent=f.name;
+    drawScene();
+  });
+  box.append(b);
+}
+$("#order").addEventListener("click",()=>{$("#dlgFinish").textContent=FINISHES[finish].name;$("#dlg").showModal();});
+
+drawScene();
+setTimeout(()=>{if(angle===0&&!document.hidden)glide(45);},1200);
+</script>
+</body>
+</html>

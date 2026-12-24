@@ -1,0 +1,3 @@
+Make a product page for Chicco, a small rechargeable table lamp. It has a round opal glass head that sits on an aluminium stem with a ball joint, so you can tilt the light from straight up to fully sideways, and a heavy round base. English text. The page should make people understand the tilt and want the lamp.
+
+Facts: 24 cm tall, base 11 cm wide, 900 grams. Three finishes: raw aluminium, dark green, brick red. Battery lasts 30 hours on low and 8 hours on full, charges by USB-C in 3 hours. You touch the base to turn it on and hold to dim. Warm light, 2700 K. 140 euros, delivered in Italy in 3 days, 30 days to send it back. Made in a workshop near Brescia. There are no photos of it, it is new.

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chicco, the small lamp that tips its head</title>
+<meta name="description" content="Chicco is a rechargeable table lamp in opal glass and aluminium, 24 cm tall. Tip the light from straight up to fully sideways. 140 euros, delivered in Italy in 3 days.">
+<meta name="theme-color" content="#14201e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/seq/room-00.webp" as="image">
+<link rel="preload" href="img/seq/red-00.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-finish="red">
+
+<main>
+<section class="hero" id="top" aria-label="Try the lamp">
+  <div class="stage" id="stage">
+    <canvas id="room" role="img" aria-label="Chicco at dusk on a wooden table, between an open book and a plate of grapes. Its round glass head is lit."></canvas>
+    <noscript><img class="still" src="img/hero-still.webp" alt="Chicco, a small lamp with a round opal glass head, lying sideways to light an open book."></noscript>
+    <h1 class="wall" id="wall">Chicco</h1>
+    <svg class="cue" id="cue" aria-hidden="true"><path id="cueline"/><path id="cuea"/><path id="cueb"/></svg>
+    <div class="grab" id="grab" aria-hidden="true"></div>
+    <button class="touch" id="touch" type="button" aria-label="Touch the base: on or off. Hold to dim." aria-pressed="true"></button>
+  </div>
+  <div class="under">
+    <div class="say">
+      <h2 class="line">The small lamp that tips its head</h2>
+      <p>Point it straight up and it lights the room. Lay it sideways and it lights your page. It runs on a battery.</p>
+    </div>
+    <div class="try">
+      <label for="tilt">Tip the glass</label>
+      <input id="tilt" type="range" min="0" max="90" step="1" value="0">
+      <div class="ends" aria-hidden="true"><span>Straight up</span><span>Fully sideways</span></div>
+      <p>Touch the base to turn it on or off. Hold it to dim.</p>
+    </div>
+  </div>
+</section>
+
+<section class="joint">
+  <img src="img/joint.webp" width="1600" height="900" loading="lazy" alt="Close view of the polished ball at the top of the stem, held in a stepped aluminium socket under the glass head.">
+  <div>
+    <h2>One ball, every angle</h2>
+    <p>The head turns on a ball joint at the top of the stem. Push the glass with a finger: straight up, fully sideways, or anywhere between. The round base is heavy, so the lamp stays put while the head moves.</p>
+  </div>
+</section>
+
+<section class="dinner">
+  <div>
+    <h2>At eight it looks up</h2>
+    <p>Straight up, the light spreads to every plate and face around the table. There is no cable to step over, so Chicco can stand in the middle of the food.</p>
+  </div>
+  <img src="img/dinner.webp" width="1600" height="1000" loading="lazy" alt="Three plates of spaghetti, glasses of red wine and a carafe around a dark green Chicco, its head pointing straight up.">
+</section>
+
+<section class="read">
+  <img src="img/read.webp" width="1200" height="1400" loading="lazy" alt="Seen from the reader's chair: a brick red Chicco with its head fully sideways, lighting an open copy of Pinocchio and little else.">
+  <div>
+    <h2>By midnight it lies on its side</h2>
+    <p>Fully sideways, the glass faces your book and its back is turned to whoever is already asleep. Hold the base until the light is as low as you like. It is always warm, 2700 K, close to an old light bulb.</p>
+  </div>
+</section>
+
+<section class="hours">
+  <h2>Thirty hours on low, eight on full</h2>
+  <p>With four hours of light an evening, low lasts the whole week and into the next. Full lasts two evenings.</p>
+  <div class="charts">
+    <figure><figcaption>On low</figcaption><div class="week" id="low" role="img" aria-label="30 hours on low: four hours each evening from Monday to Sunday, and two more on the next Monday."></div></figure>
+    <figure><figcaption>On full</figcaption><div class="week" id="full" role="img" aria-label="8 hours on full: four hours on Monday and four on Tuesday."></div></figure>
+  </div>
+</section>
+
+<section class="morning">
+  <img src="img/morning.webp" width="1600" height="1000" loading="lazy" alt="Morning sun on the same table: a moka pot, a cup of coffee and a dark green Chicco, switched off, with a white charging cable.">
+  <div>
+    <h2>At seven it has breakfast too</h2>
+    <p>Three hours on a USB-C cable and the battery is full again. Plug it in with the coffee and it is ready long before dark.</p>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <h2>Pick a finish, it lights up</h2>
+  <form id="form">
+    <fieldset class="trio">
+      <legend class="sr">Finish</legend>
+      <div class="pics" id="pics">
+        <img data-f="red" src="img/trio-red.webp" width="1600" height="800" loading="lazy" alt="Three Chicco lamps side by side: raw aluminium with its head straight up, dark green tipped halfway, brick red fully sideways.">
+        <img data-f="green" src="img/trio-green.webp" width="1600" height="800" loading="lazy" alt="">
+        <img data-f="aluminium" src="img/trio-aluminium.webp" width="1600" height="800" loading="lazy" alt="">
+        <span class="dim tall">24 cm</span><span class="dim wide">11 cm</span>
+      </div>
+      <div class="names">
+        <label><input type="radio" name="finish" value="aluminium"><span>Raw aluminium</span></label>
+        <label><input type="radio" name="finish" value="green"><span>Dark green</span></label>
+        <label><input type="radio" name="finish" value="red" checked><span>Brick red</span></label>
+      </div>
+    </fieldset>
+    <div class="buy">
+      <div class="qty" role="group" aria-label="How many">
+        <button type="button" id="less" aria-label="One less">−</button>
+        <output id="n" aria-live="polite">1</output>
+        <button type="button" id="more" aria-label="One more">+</button>
+      </div>
+      <p class="total"><span class="sr" id="totalsr" aria-live="polite">140 euros</span><span class="roll" id="roll" aria-hidden="true"></span></p>
+      <button class="go" type="submit" id="go">Order one in brick red</button>
+      <p class="note" id="note" role="status"></p>
+    </div>
+  </form>
+  <dl class="facts">
+    <div><dt>Delivery</dt><dd>3 days, in Italy</dd></div>
+    <div><dt>Changed your mind</dt><dd>30 days to send it back</dd></div>
+    <div><dt>Size</dt><dd>24 cm tall, base 11 cm wide</dd></div>
+    <div><dt>Weight</dt><dd>900 grams</dd></div>
+    <div><dt>Light</dt><dd>Warm, 2700 K. Touch for on, hold to dim</dd></div>
+    <div><dt>Battery</dt><dd>30 hours on low, 8 on full. USB-C, full in 3 hours</dd></div>
+    <div><dt>Made of</dt><dd>Opal glass and aluminium</dd></div>
+    <div><dt>Made in</dt><dd>A workshop near Brescia</dd></div>
+  </dl>
+</section>
+</main>
+
+<div class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="Chicco, back to the lamp"><span aria-hidden="true">Ch<span class="i">ı<b id="dot"></b></span>cco</span></a>
+  <div class="sw" role="group" aria-label="Finish">
+    <button type="button" data-f="aluminium" aria-label="Raw aluminium"></button>
+    <button type="button" data-f="green" aria-label="Dark green"></button>
+    <button type="button" data-f="red" aria-label="Brick red"></button>
+    <span id="swname" aria-live="polite">Brick red</span>
+  </div>
+  <p class="ship">Delivered in Italy in 3 days</p>
+  <a class="go" href="#order">Order, 140 €</a>
+</div>
+<script src="lamp.js" defer></script>
+</body>
+</html>

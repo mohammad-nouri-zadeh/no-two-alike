@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today's bake · Thursday</title>
+<style>
+:root{--bg:#15110d;--card:#221c16;--line:#3d3329;--text:#fbf3e7;--dim:#bcae9b;--go:#ffc14d;--in:#ff7a45;--done:#8fd18a;--ink:#1b1205}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:18px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;-webkit-user-select:none;user-select:none;padding-bottom:110px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-bottom:12px}
+#clock{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+header p{color:var(--dim);font-size:20px}
+.note{border:2px solid var(--go);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:19px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+h2{font-size:22px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+h2 b{color:var(--text);font-size:28px}
+.label{font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.what{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0}
+.big{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.oven.first{border-color:var(--go);border-width:4px}
+.oven.busy{border-color:var(--in)}
+.oven.over{background:#5a1d0c;border-color:var(--in);border-width:4px}
+button{font:inherit;font-weight:800;border:0;border-radius:16px;cursor:pointer;touch-action:manipulation;color:var(--ink);background:var(--go)}
+button.act{width:100%;min-height:104px;font-size:30px;margin-top:12px}
+button.out{background:var(--in)}
+.then{margin-top:14px;border-top:2px solid var(--line);padding-top:10px;font-size:20px}
+.warn{color:var(--go);font-weight:700}
+ul{list-style:none}
+li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:21px}
+li:first-child{border:0}
+li .t{width:62px;flex:none;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+li .n{flex:1;min-width:0}
+li small{display:block;color:var(--dim);font-size:17px;font-weight:400}
+@media(max-width:450px){li{gap:8px}li .t{width:56px;font-size:23px}li .s{font-size:17px;white-space:nowrap}li.done .n strong{font-size:18px}}
+li .s{font-weight:800;text-align:right}
+li.done .t,li.done .n strong{color:var(--dim);text-decoration:line-through}
+li.done .s{color:var(--done)}
+li.in .s{color:var(--in)}
+li.order{padding:6px 0}
+li.order button{width:100%;min-height:80px;display:flex;align-items:center;gap:14px;text-align:left;background:transparent;color:var(--text);border:2px solid var(--line);padding:10px 14px}
+li.order .box{flex:none;width:44px;height:44px;border:3px solid var(--go);border-radius:10px;display:grid;place-items:center;font-size:32px}
+li.order button[aria-pressed=true]{border-color:var(--done)}
+li.order button[aria-pressed=true] .box{background:var(--done);border-color:var(--done);color:var(--ink)}
+footer{color:var(--dim);font-size:16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+footer button{background:var(--card);color:var(--dim);border:2px solid var(--line);min-height:56px;padding:0 18px}
+#undo{position:fixed;left:12px;right:12px;bottom:12px;min-height:80px;font-size:22px;background:var(--text);box-shadow:0 6px 24px #000a;padding:8px 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div id="clock">--:--</div>
+  <p><strong>Thursday</strong> · shop opens 7:00</p>
+  <p id="count"></p>
+</header>
+<div class="note"><strong>No rye today.</strong> The flour did not arrive.</div>
+<div class="note" id="clash" hidden></div>
+<main class="grid">
+  <section class="oven" id="oven1"></section>
+  <section class="oven" id="oven2"></section>
+  <section><h2>All bakes</h2><ul id="bakes"></ul></section>
+  <section><h2>Orders to set aside</h2><ul id="orders"></ul></section>
+</main>
+<footer>
+  <span id="saved">Ticks are saved on this device only. The tablet and the phone do not share them.</span>
+  <button id="reset">Clear all ticks</button>
+</footer>
+<button id="undo" hidden></button>
+<noscript>This page needs JavaScript.</noscript>
+<script>
+"use strict";
+// Times are minutes after midnight.
+const BAKES = [
+  {id:"loaf",     name:"Country loaf", qty:"40",      at:270, mins:45, oven:1},
+  {id:"baguette", name:"Baguette",     qty:"60",      at:300, mins:22, oven:1},
+  {id:"croissant",name:"Croissant",    qty:"80",      at:310, mins:18, oven:2},
+  {id:"focaccia", name:"Focaccia",     qty:"6 trays", at:335, mins:20, oven:1},
+  {id:"brioche",  name:"Brioche",      qty:"48",      at:345, mins:16, oven:2},
+  {id:"tart",     name:"Apple tart",   qty:"5",       at:375, mins:40, oven:2}
+];
+const ORDERS = [
+  {id:"bar-c",  who:"Bar Centrale",   what:"30 croissants",    bake:"croissant", by:"by 6:30"},
+  {id:"bar-b",  who:"Bar Centrale",   what:"10 brioche",       bake:"brioche",   by:"by 6:30"},
+  {id:"school", who:"School canteen", what:"12 country loaves",bake:"loaf",      by:"by 7:00"},
+  {id:"riva",   who:"Signora Riva",   what:"1 apple tart",     bake:"tart",      by:"collects at 9:00"}
+];
+const TEMP = {1:240, 2:180};
+const KEY = "bakery-thursday";
+const $ = id => document.getElementById(id);
+
+// ?time=05:20 previews the screen at that time; preview ticks are kept apart.
+const fake = /[?&]time=(\d{1,2}):(\d\d)/.exec(location.search);
+const started = Date.now();
+function now(){
+  if (fake) return +fake[1]*60 + +fake[2] + (Date.now()-started)/60000;
+  const d = new Date();
+  return d.getHours()*60 + d.getMinutes() + d.getSeconds()/60;
+}
+const hm = m => { m = Math.floor(m+1e-6); return (Math.floor(m/60)%24) + ":" + String(m%60).padStart(2,"0"); };
+
+const today = () => new Date().toDateString();
+const blank = () => ({day:today(), bakes:{}, orders:{}, history:[]});
+const storeKey = KEY + (fake ? "-preview" : "");
+let state = blank(), canSave = true;
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(storeKey)); state = s && s.day === today() ? s : blank(); }
+  catch(e){ canSave = false; }
+}
+function save(){
+  try { localStorage.setItem(storeKey, JSON.stringify(state)); }
+  catch(e){ canSave = false; }
+}
+
+// Ignore a second tap right after the first, so one floury double-tap cannot tick two things.
+let lockedUntil = 0;
+function act(label, change){
+  if (Date.now() < lockedUntil) return;
+  lockedUntil = Date.now() + 900;
+  const before = JSON.stringify({bakes:state.bakes, orders:state.orders});
+  change();
+  state.history.push({label, before});
+  save(); render();
+}
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const rec = b => state.bakes[b.id] || {};
+const status = b => rec(b).out !== undefined ? "done" : rec(b).in !== undefined ? "in" : "wait";
+
+// Earliest time each waiting bake can really go in, given one bake per oven at a time.
+function plan(t){
+  const start = {};
+  for (const oven of [1,2]){
+    const list = BAKES.filter(b => b.oven === oven);
+    let free = 0;
+    for (const b of list) if (status(b) === "in") free = Math.max(t, rec(b).in + b.mins);
+    for (const b of list) if (status(b) === "wait"){
+      start[b.id] = Math.max(b.at, free);
+      free = Math.max(start[b.id], t) + b.mins;
+    }
+  }
+  return start;
+}
+
+function renderOven(n, t, start, firstId){
+  const box = $("oven"+n), list = BAKES.filter(b => b.oven === n);
+  const cur = list.find(b => status(b) === "in");
+  const waiting = list.filter(b => status(b) === "wait");
+  const next = waiting[0];
+  box.className = "oven";
+  const h = el("h2"); h.append(el("b","","Oven "+n), el("b","",TEMP[n]+"°"));
+  box.replaceChildren(h);
+
+  if (cur){
+    const end = rec(cur).in + cur.mins, left = end - t;
+    box.classList.add(left <= 0 ? "over" : "busy");
+    box.append(
+      el("div","label","In the oven now"),
+      el("div","what", cur.qty + " × " + cur.name),
+      el("div","big", left <= 0 ? "TAKE OUT" : Math.ceil(left) + " min"),
+      el("div","", left <= 0 ? "Was due at "+hm(end)+(left <= -1 ? " · "+Math.floor(-left)+" min over" : "") : "Out at "+hm(end)));
+    const btn = el("button","act out","✓ Taken out");
+    btn.onclick = () => act(cur.name+" taken out", () => state.bakes[cur.id].out = now());
+    box.append(btn);
+    if (next){
+      const d = el("div","then");
+      d.append(el("div","label","Then"), el("div","", next.qty+" × "+next.name+" · planned "+hm(next.at)));
+      if (start[next.id] > next.at) d.append(el("div","warn","Oven free about "+hm(start[next.id])));
+      box.append(d);
+    }
+  } else if (next){
+    if (next.id === firstId) box.classList.add("first");
+    const wait = next.at - t;
+    box.append(
+      el("div","label", next.id === firstId ? "Next to go in" : "Waiting"),
+      el("div","what", next.qty + " × " + next.name),
+      el("div","big", hm(next.at)),
+      el("div", wait <= 0 ? "warn" : "", (wait > 0 ? "in "+Math.ceil(wait)+" min" : wait > -1 ? "Put in now" : Math.floor(-wait)+" min late") + " · bakes "+next.mins+" min"));
+    const btn = el("button","act","Put in oven "+n);
+    btn.onclick = () => act(next.name+" put in", () => state.bakes[next.id] = {in:now()});
+    box.append(btn);
+  } else {
+    box.append(el("div","what","All done ✓"));
+  }
+}
+
+function render(){
+  if (state.day !== today()) state = blank();
+  const t = now(), start = plan(t);
+  $("clock").textContent = hm(t);
+  const done = BAKES.filter(b => status(b) === "done").length;
+  $("count").textContent = done + " of " + BAKES.length + " bakes done" + (fake ? " · PREVIEW TIME" : "");
+
+  const waiting = BAKES.filter(b => status(b) === "wait").sort((a,b) => start[a.id]-start[b.id] || a.at-b.at);
+  renderOven(1, t, start, waiting[0] && waiting[0].id);
+  renderOven(2, t, start, waiting[0] && waiting[0].id);
+
+  const late = waiting.filter(b => start[b.id] > b.at);
+  $("clash").hidden = !late.length;
+  $("clash").replaceChildren(el("strong","warn","Times overlap: "),
+    document.createTextNode(late.map(b => b.name+" is planned for "+hm(b.at)+", but oven "+b.oven+" is only free about "+hm(start[b.id])).join(". ")+"."));
+
+  $("bakes").replaceChildren(...BAKES.map(b => {
+    const s = status(b), li = el("li", s), n = el("span","n");
+    n.append(el("strong","", b.qty+" × "+b.name), el("small","", "Oven "+b.oven+" · "+b.mins+" min"));
+    li.append(el("span","t",hm(b.at)), n,
+      el("span","s", s === "done" ? "✓ out "+hm(rec(b).out) : s === "in" ? "in oven" : ""));
+    return li;
+  }));
+
+  $("orders").replaceChildren(...ORDERS.map(o => {
+    const on = !!state.orders[o.id], b = BAKES.find(x => x.id === o.bake);
+    const li = el("li","order"), btn = el("button"), n = el("span");
+    btn.setAttribute("aria-pressed", on);
+    n.append(el("strong","", o.what), el("small","", o.who+" · "+o.by),
+      el("small","", on ? "Set aside" : status(b) === "done" ? "Baked — ready to set aside" : "Not baked yet"));
+    btn.append(el("span","box", on ? "✓" : ""), n);
+    // An order can only be ticked once its bake is out; unticking is always allowed.
+    btn.disabled = !on && status(b) !== "done";
+    if (btn.disabled) btn.style.cursor = "default";
+    btn.onclick = () => act(o.who+", "+o.what+(on ? " unticked" : " set aside"), () => state.orders[o.id] = !on);
+    li.append(btn); return li;
+  }));
+
+  const last = state.history[state.history.length-1];
+  $("undo").hidden = !last;
+  if (last) $("undo").textContent = "↶ Undo: " + last.label;
+  if (!canSave) $("saved").textContent = "This browser cannot save ticks. Keep this page open.";
+}
+
+$("undo").onclick = () => {
+  if (Date.now() < lockedUntil || !state.history.length) return;
+  lockedUntil = Date.now() + 900;
+  Object.assign(state, JSON.parse(state.history.pop().before));
+  save(); render();
+};
+$("reset").onclick = () => {
+  if (confirm("Clear every tick for today?")){ state = blank(); save(); render(); }
+};
+
+// Redraw each second, but never swap a button out from under a finger.
+let pressing = false;
+addEventListener("pointerdown", () => pressing = true);
+for (const ev of ["pointerup","pointercancel","blur"]) addEventListener(ev, () => setTimeout(() => pressing = false, 50));
+addEventListener("storage", () => { load(); render(); });
+
+// Keep the wall tablet awake where the browser allows it.
+function wake(){ if (navigator.wakeLock && document.visibilityState === "visible") navigator.wakeLock.request("screen").catch(() => {}); }
+document.addEventListener("visibilitychange", () => { pressing = false; wake(); render(); });
+addEventListener("pointerdown", wake, {once:true});
+
+load(); wake(); render();
+setInterval(() => { if (!pressing) render(); }, 1000);
+</script>
+</body>
+</html>

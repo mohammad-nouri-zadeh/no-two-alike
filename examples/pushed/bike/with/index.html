@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina Ruota, bicycle repairs in Pavia</title>
+<meta name="description" content="Elena and Karim repair bicycles at Via dell'Esempio 14, Pavia. Prices, how long each repair takes, and how to leave your bike when the shop is closed.">
+<meta name="theme-color" content="#d9a748">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9a748'/%3E%3Ccircle cx='16' cy='15' r='10' fill='none' stroke='%231d2127' stroke-width='3'/%3E%3Cpath d='M0 23h32' stroke='%231f55c8' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main>
+<section class="strip day" aria-labelledby="name">
+  <div class="wall">
+    <h1 id="name" class="sign">Officina <span>Ruota</span></h1>
+    <p class="intro">Elena and Karim repair bicycles in Pavia. <span id="open">Tuesday to Saturday, 8:30 to 18:30.</span></p>
+
+    <div class="scene">
+      <div class="pave"></div>
+      <div class="rail"></div>
+      <img class="bike" src="img/day.webp" srcset="img/day-s.webp 1000w, img/day.webp 2020w" sizes="(max-width: 1000px) 125vw, 84vw" width="2020" height="1010" alt="A green bicycle with a flat rear tyre, standing against the blue rail outside the shop.">
+      <svg class="strings" viewBox="-.55 -1.13 2.35 1.175" aria-hidden="true">
+        <path data-for="puncture" d="M-.60 -.40 Q-.46 -.20 -.262 -.10"/>
+        <path data-for="gears" d="M-.60 -.80 Q-.30 -.42 -.012 -.362"/>
+        <path data-for="service" d="M.553 -.80 V-.735"/>
+        <path data-for="brakes" d="M1.62 -.985 Q1.25 -.74 .962 -.70"/>
+        <path data-for="wheel" d="M1.62 -.545 Q1.52 -.40 1.372 -.345"/>
+      </svg>
+      <div class="pins" aria-hidden="true">
+        <i data-for="puncture" style="--x:-.10;--z:.07">€9</i><i data-for="gears" style="--x:.0;--z:.35">€18</i><i data-for="service" style="--x:.55;--z:.64">€65</i><i data-for="brakes" style="--x:.93;--z:.72">€15</i><i data-for="wheel" style="--x:1.32;--z:.40">€20</i>
+      </div>
+    </div>
+
+    <p class="cue">Press what is wrong with your bike.</p>
+    <ul class="tags" aria-label="Repairs and prices. Press what your bike needs.">
+      <li style="--x:-.60;--z:.40;--r:-3deg"><button type="button" data-id="puncture" aria-pressed="false"><span>Puncture</span> <b>€9</b></button></li>
+      <li style="--x:1.62;--z:.985;--r:-2deg"><button type="button" data-id="brakes" aria-pressed="false"><span>Brake adjustment</span> <b>€15</b></button></li>
+      <li style="--x:-.60;--z:.80;--r:2deg"><button type="button" data-id="gears" aria-pressed="false"><span>Gear adjustment</span> <b>€18</b></button></li>
+      <li style="--x:1.62;--z:.545;--r:3deg"><button type="button" data-id="wheel" aria-pressed="false"><span>Wheel truing</span> <b>€20</b></button></li>
+      <li style="--x:.553;--z:.735;--r:0deg"><button type="button" data-id="service" aria-pressed="false"><span>Full service</span> <b>€65</b></button></li>
+    </ul>
+  </div>
+
+  <div class="street answer" id="answer">
+    <p class="ask">Press what is wrong with your bike.</p>
+    <p class="sum" hidden><span class="money" aria-hidden="true">€<span class="odo"><i></i></span><span class="odo"><i></i></span></span> <span class="names"></span></p>
+    <p class="when">Leave it before 10:00 and small repairs are ready the same evening. A full service takes two days.</p>
+    <p class="rule">Parts are extra. We call you before doing anything that costs more than we agreed.</p>
+    <p class="act"><a class="press" href="#leave" hidden>Put it in the note</a><a class="tel" href="tel:+390382000000">0382 000 000</a></p>
+    <p class="vh" role="status" id="say"></p>
+  </div>
+</section>
+
+<section class="strip night" id="leave" aria-labelledby="leave-h">
+  <div class="wall">
+    <img class="dark" src="img/night.webp" srcset="img/night-s.webp 1400w, img/night.webp 2812w" sizes="(max-width: 1000px) 230vw, 100vw" width="2812" height="1865" loading="lazy" alt="The shop wall at night: the bicycle locked to the blue rail, and a lamp over a letterbox with a folded note in the slot.">
+    <div class="how">
+      <h2 id="leave-h">When we are closed, lock it to the blue rail and post us the key</h2>
+      <p>The rail is outside the shop. Drop the key in the letterbox with a note. You can fill the note in here and print it.</p>
+    </div>
+    <form class="note" id="note">
+      <p class="dear">Elena, Karim, the bike on the blue rail is mine.</p>
+      <label>Name <input name="who" autocomplete="name"></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="wide">What the bike looks like <input name="bike"></label>
+      <fieldset>
+        <legend>Please do</legend>
+        <label><input type="checkbox" value="puncture"><span>Puncture</span><b>€9</b></label>
+        <label><input type="checkbox" value="brakes"><span>Brake adjustment</span><b>€15</b></label>
+        <label><input type="checkbox" value="gears"><span>Gear adjustment</span><b>€18</b></label>
+        <label><input type="checkbox" value="wheel"><span>Wheel truing</span><b>€20</b></label>
+        <label><input type="checkbox" value="service"><span>Full service, two days</span><b>€65</b></label>
+      </fieldset>
+      <p class="agreed"><span id="agreed">Parts are extra.</span> Call me before anything that costs more.</p>
+      <p class="do"><button class="press" type="submit">Print the note</button> <span>No printer? Copy it onto any paper. This page sends nothing.</span></p>
+    </form>
+  </div>
+  <div class="street">
+    <p class="big">When we are open, just bring it in.</p>
+    <p>Tuesday to Saturday, 8:30 to 18:30. Come before 10:00 if you want a small repair back the same evening.</p>
+  </div>
+</section>
+
+<section class="strip morning" aria-labelledby="ours-h">
+  <div class="wall">
+    <div class="scene">
+      <div class="pave"></div>
+      <div class="rail"></div>
+      <img class="four" src="img/morning.webp" srcset="img/morning-s.webp 1230w, img/morning.webp 2465w" sizes="(max-width: 1000px) 160vw, 94vw" width="2465" height="829" loading="lazy" alt="Four old city bikes in a row: red, white, black and pale green. Three have a wicker basket.">
+    </div>
+  </div>
+  <div class="street">
+    <h2 id="ours-h">We have four old city bikes. Borrow one for free while yours is in repair.</h2>
+  </div>
+</section>
+
+<section class="strip evening" aria-labelledby="where-h">
+  <div class="wall">
+    <div class="facts">
+      <h2 id="where-h"><span>Via dell’Esempio 14,</span> Pavia</h2>
+      <p>Tuesday to Saturday<br>8:30 to 18:30</p>
+      <p><a href="tel:+390382000000">0382 000 000</a></p>
+    </div>
+    <div class="scene">
+      <div class="pave"></div>
+      <div class="rail"></div>
+      <img class="bike" src="img/evening.webp" srcset="img/evening-s.webp 1045w, img/evening.webp 2090w" sizes="(max-width: 1000px) 130vw, 90vw" width="2090" height="893" loading="lazy" alt="The same green bicycle in evening light, its rear tyre round again.">
+      <div class="done" aria-hidden="true"><b>Ready</b><span id="done"></span></div>
+    </div>
+  </div>
+  <div class="street last"></div>
+</section>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

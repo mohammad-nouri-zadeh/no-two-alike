@@ -1,0 +1,7 @@
+{
+  "name": "bakery 4am board",
+  "opening": "live-state", "nav": "own: none, it is one screen with nowhere else to go", "headline": "answer-first", "action": "inside-the-tool",
+  "flow": "day-order", "ground": "mid-tone", "voice": "superellipse", "media": "drawing", "ending": "just-stops",
+  "fonts": ["Georama"],
+  "signature": "Every piece of the day is drawn on the deck of the oven it is in, and turns from raw dough to dark crust as its minutes pass; the board itself is plaster blue, the one colour no food has"
+}

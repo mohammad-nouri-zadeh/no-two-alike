@@ -1,0 +1,8 @@
+{
+  "name": "momo-skills",
+  "description": "Skills by Mohammad Nouri Zadeh",
+  "owner": { "name": "Mohammad Nouri Zadeh", "url": "https://github.com/mohammad-nouri-zadeh" },
+  "plugins": [
+    { "name": "no-two-alike", "source": "./", "description": "Web design that comes from the subject and does not repeat itself." }
+  ]
+}

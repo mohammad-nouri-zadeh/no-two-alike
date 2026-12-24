@@ -1,0 +1,139 @@
+{
+  "opening": {
+    "why": "What fills the first screen",
+    "cards": [
+      {"id": "object-cropped", "is": "The thing itself, larger than the screen and cut by two edges", "modes": ["persuade", "experience"]},
+      {"id": "quiet-object", "is": "One small thing, off centre, in a lot of empty space", "modes": ["persuade", "experience"]},
+      {"id": "working-tool", "is": "The visitor can already use it: a calculator, a planner, a map, a search that answers", "modes": ["persuade", "operate", "experience"]},
+      {"id": "sentence-low", "is": "One sentence set near the bottom edge, with the picture or the empty field above it", "modes": ["persuade", "read", "experience"]},
+      {"id": "index", "is": "The list itself (dishes, works, rooms, chapters) is the first screen", "modes": ["persuade", "read", "operate", "experience"]},
+      {"id": "place", "is": "A full-bleed place, with the words in the quiet part of the picture", "modes": ["persuade", "experience"]},
+      {"id": "uneven-split", "is": "Two areas around 30/70, each with its own ground and its own job", "modes": ["persuade", "read", "operate"]},
+      {"id": "explained-drawing", "is": "A drawing or cutaway of the subject with a few labels pinned to its parts", "modes": ["persuade", "read", "experience"]},
+      {"id": "trade-document", "is": "The paper this trade really uses: ticket, job card, menu, timetable, score, map sheet", "modes": ["persuade", "read", "operate"]},
+      {"id": "strip", "is": "The first frame of a sideways sequence, with the next frame already showing", "modes": ["persuade", "experience"]},
+      {"id": "type-wall", "is": "The name or a short phrase so large that it crops, and it carries the whole screen", "modes": ["persuade", "experience"]},
+      {"id": "live-state", "is": "What is true right now: open until seven, six loaves left, next boat 14:20", "modes": ["persuade", "operate", "read"]},
+      {"id": "staged-scene", "is": "A space with depth that the camera or the visitor moves through", "modes": ["persuade", "experience"]},
+      {"id": "headline-beside-picture", "is": "Headline and button on the left, picture on the right", "modes": ["persuade"], "habit": true},
+      {"id": "centred-stack", "is": "Centred headline, a line of text, two buttons", "modes": ["persuade"], "habit": true},
+      {"id": "stat-row", "is": "Three or four big numbers across the top, then panels", "modes": ["operate"], "habit": true}
+    ]
+  },
+  "nav": {
+    "why": "How people move around",
+    "cards": [
+      {"id": "bottom-bar", "is": "Along the bottom edge, near the thumb, on every size", "modes": ["persuade", "operate", "experience"]},
+      {"id": "side-column", "is": "A column that belongs to the layout and carries real information, not only links", "modes": ["persuade", "operate", "read"]},
+      {"id": "in-the-sentence", "is": "The links are words inside the opening sentence", "modes": ["persuade", "read", "experience"]},
+      {"id": "contents-list", "is": "A real table of contents, big enough to read, near the start", "modes": ["persuade", "read"]},
+      {"id": "on-the-object", "is": "Links are labels pinned to parts of the picture, with a plain list as the fallback", "modes": ["persuade", "experience"]},
+      {"id": "edge-tabs", "is": "Tabs on one side edge, like dividers in a binder", "modes": ["persuade", "operate", "read"]},
+      {"id": "at-the-end", "is": "A short page needs no menu; the way onward sits at the end", "modes": ["persuade", "experience"]},
+      {"id": "top-left-only", "is": "Two or three links in a row right after the name, nothing on the right", "modes": ["persuade", "operate", "read"]},
+      {"id": "none-needed", "is": "One screen that shows everything; no menu at all", "modes": ["operate"]},
+      {"id": "top-tabs", "is": "Plain tabs that name the user's own tasks", "modes": ["operate"]},
+      {"id": "split-top-bar", "is": "Name on the left, links on the right, a pill button at the end", "modes": ["persuade", "read", "operate"], "habit": true}
+    ]
+  },
+  "headline": {
+    "why": "Where the main words sit in the first screen, on desktop",
+    "cards": [
+      {"id": "bottom-left", "is": "Low on the left", "modes": ["persuade", "experience", "read"]},
+      {"id": "bottom-right", "is": "Low on the right", "modes": ["persuade", "experience"]},
+      {"id": "right-middle", "is": "Right of centre, level with the subject", "modes": ["persuade", "experience"]},
+      {"id": "narrow-column", "is": "A narrow column of medium text that reads like a paragraph, not a slogan", "modes": ["persuade", "read", "experience"]},
+      {"id": "full-width", "is": "Across the whole width on one or two lines", "modes": ["persuade", "read", "experience"]},
+      {"id": "on-the-thing", "is": "On the subject itself: a sign, a label, a lid, a page", "modes": ["persuade", "experience"]},
+      {"id": "plain-title", "is": "A normal-size title that lets the content under it be the big thing", "modes": ["operate", "read", "persuade"]},
+      {"id": "answer-first", "is": "The headline is the answer or the current state, written as a sentence", "modes": ["operate", "read", "persuade"]},
+      {"id": "top-left", "is": "High on the left", "modes": ["persuade", "operate", "read"], "habit": true},
+      {"id": "centre", "is": "Dead centre", "modes": ["persuade", "experience"], "habit": true}
+    ]
+  },
+  "action": {
+    "why": "Where the main thing to do lives",
+    "cards": [
+      {"id": "inside-the-tool", "is": "It appears where the visitor just made a choice", "modes": ["persuade", "operate"]},
+      {"id": "in-each-row", "is": "On each item, because people act on items", "modes": ["persuade", "operate", "read"]},
+      {"id": "fixed-low", "is": "Fixed at the bottom of the screen, carrying the current choice or price", "modes": ["persuade", "operate"]},
+      {"id": "at-the-decision", "is": "Once, exactly where the last question has been answered", "modes": ["persuade", "read"]},
+      {"id": "plain-contact", "is": "The phone number or address itself, set large", "modes": ["persuade", "experience"]},
+      {"id": "on-the-subject", "is": "You press the thing in the picture", "modes": ["experience", "persuade"]},
+      {"id": "beside-headline", "is": "A button under the headline", "modes": ["persuade"], "habit": true}
+    ]
+  },
+  "flow": {
+    "why": "The shape of everything after the first screen",
+    "cards": [
+      {"id": "one-long-drawing", "is": "A route, a line, a timeline or a cutaway that runs the whole page and holds the content", "modes": ["persuade", "read", "experience"]},
+      {"id": "scale-jumps", "is": "A very large moment, then small dense facts, then very large again", "modes": ["persuade", "experience"]},
+      {"id": "pinned-and-passing", "is": "One thing stays still while the text about it passes", "modes": ["persuade", "read", "experience"]},
+      {"id": "ledger-table", "is": "Real rows and columns, because the content is a list", "modes": ["persuade", "operate", "read"]},
+      {"id": "unequal-grid", "is": "Pieces sized by importance on one grid; no two neighbours the same size", "modes": ["persuade", "operate", "experience"]},
+      {"id": "sideways", "is": "A strip that moves sideways, with keyboard and buttons as well", "modes": ["persuade", "experience"]},
+      {"id": "single-screen", "is": "Everything fits in one screen that changes state", "modes": ["persuade", "operate", "experience"]},
+      {"id": "letter", "is": "Continuous writing with pictures set into it", "modes": ["persuade", "read"]},
+      {"id": "day-order", "is": "In the order the user's day or job really happens", "modes": ["persuade", "operate", "read"]},
+      {"id": "list-and-detail", "is": "A list that stays, and the chosen item in full beside it", "modes": ["operate", "read"]},
+      {"id": "equal-sections", "is": "Heading, text, three cards, repeated", "modes": ["persuade", "operate", "read"], "habit": true}
+    ]
+  },
+  "ground": {
+    "why": "What everything sits on",
+    "cards": [
+      {"id": "white", "is": "Real white, with the colour coming from the content", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "pale-tint", "is": "A light tint taken from the subject: fog, milk glass, zinc, mint paint", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "mid-tone", "is": "A middle value (clay, denim, felt, concrete) with both light and dark things on it", "modes": ["persuade", "experience", "operate"]},
+      {"id": "strong-colour", "is": "One saturated colour over large areas", "modes": ["persuade", "experience"]},
+      {"id": "dark-with-reason", "is": "Dark because the subject lives in the dark, tinted by its light", "modes": ["persuade", "experience", "operate"]},
+      {"id": "picture", "is": "The photograph or render is the ground", "modes": ["persuade", "experience"]},
+      {"id": "two-grounds", "is": "Two clearly different grounds that divide the page by meaning", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "cream", "is": "Warm off-white with dark brown text", "modes": ["persuade", "read"], "habit": true},
+      {"id": "near-black", "is": "Near-black with one bright accent", "modes": ["persuade", "operate", "experience"], "habit": true}
+    ]
+  },
+  "voice": {
+    "why": "The class of the main typeface (then use fonts.mjs to find the family)",
+    "cards": [
+      {"id": "plain-grotesque", "is": "A sturdy grotesque with some oddness left in it", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "humanist-sans", "is": "An open sans with handwriting in its bones; good for long reading and small sizes", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "condensed", "is": "Tall and narrow, from signs, tickets and packaging", "modes": ["persuade", "experience", "operate"]},
+      {"id": "wide", "is": "Extended letters, calm at large sizes", "modes": ["persuade", "experience"]},
+      {"id": "slab", "is": "Square-footed and practical", "modes": ["persuade", "read", "experience"]},
+      {"id": "book-serif", "is": "An old-style or transitional serif doing the reading work", "modes": ["read", "persuade", "experience"]},
+      {"id": "rounded", "is": "Rounded ends: soft, domestic, for hands and children and food", "modes": ["persuade", "operate", "experience"]},
+      {"id": "superellipse", "is": "Squarish curves, from vehicles, meters and equipment", "modes": ["persuade", "operate", "experience"]},
+      {"id": "glyphic", "is": "Flared, cut letters, from stone and brass", "modes": ["persuade", "experience", "read"]},
+      {"id": "lettering", "is": "A script or sign-painter face for a few words only, with a plain partner", "modes": ["persuade", "experience"]},
+      {"id": "system", "is": "The device's own typeface, for tools people keep open all day", "modes": ["operate"]},
+      {"id": "elegant-high-contrast", "is": "A thin high-contrast serif for headlines", "modes": ["persuade", "read"], "habit": true},
+      {"id": "geometric-default", "is": "Inter, Geist, Space Grotesk, Poppins and friends", "modes": ["persuade", "operate", "read"], "habit": true}
+    ]
+  },
+  "media": {
+    "why": "What the pictures are (read media.md before you commit)",
+    "cards": [
+      {"id": "photograph", "is": "Real photographs, supplied or licensed", "modes": ["persuade", "read", "experience"]},
+      {"id": "modelled-still", "is": "A 3D model rendered to images in Blender", "modes": ["persuade", "read", "experience"]},
+      {"id": "live-3d", "is": "A 3D model the visitor can turn, open or change", "modes": ["persuade", "experience"]},
+      {"id": "drawing", "is": "One drawn language, with one line logic and one light", "modes": ["persuade", "read", "experience", "operate"]},
+      {"id": "the-interface", "is": "The product's real interface, working", "modes": ["persuade", "operate"]},
+      {"id": "the-data", "is": "A picture made from the actual numbers", "modes": ["persuade", "operate", "read"]},
+      {"id": "type-only", "is": "No pictures; the letters do the work", "modes": ["persuade", "operate", "read", "experience"]},
+      {"id": "decorative-blobs", "is": "Gradients, orbs, abstract shapes, icon tiles", "modes": ["persuade"], "habit": true}
+    ]
+  },
+  "ending": {
+    "why": "How the page stops",
+    "cards": [
+      {"id": "object-changed", "is": "The thing from the opening returns in a new state", "modes": ["persuade", "experience"]},
+      {"id": "practical-facts", "is": "Address, hours, prices, set large enough to use", "modes": ["persuade", "read"]},
+      {"id": "one-sentence", "is": "A single human sentence and nothing else", "modes": ["persuade", "experience", "read"]},
+      {"id": "full-index", "is": "Everything on the site as one readable list", "modes": ["persuade", "read", "experience"]},
+      {"id": "the-form", "is": "The form or booking itself, already part-filled from what they chose. Only if something can receive it", "modes": ["persuade"]},
+      {"id": "just-stops", "is": "The work ends with the last row; a tool needs no finale", "modes": ["operate", "read"]},
+      {"id": "big-cta-band", "is": "A coloured band that repeats the headline and the button", "modes": ["persuade"], "habit": true}
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "no-two-alike",
+  "description": "A design skill for coding agents: ideas from the subject, dealt layouts instead of habits, fonts chosen by eye, clear rules for photos, code art, Blender and live 3D, and a check of the rendered page.",
+  "version": "1.0.0",
+  "author": { "name": "Mohammad Nouri Zadeh", "url": "https://github.com/mohammad-nouri-zadeh" },
+  "homepage": "https://github.com/mohammad-nouri-zadeh/no-two-alike",
+  "repository": "https://github.com/mohammad-nouri-zadeh/no-two-alike",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "typography", "layout", "blender", "threejs", "anti-slop"]
+}

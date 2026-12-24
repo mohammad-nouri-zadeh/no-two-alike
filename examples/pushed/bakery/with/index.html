@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5FA5D8">
+<title>Today’s baking</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/georama.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="defs" hidden></div>
+<header id="top"></header>
+<main>
+  <section id="next" aria-label="Next in the oven"></section>
+  <section id="ovens" aria-label="Ovens"></section>
+  <section id="day" aria-label="Today, in order"></section>
+  <section id="orders" aria-labelledby="orders-h"></section>
+</main>
+<p id="say" class="sr" role="status"></p>
+<noscript>This board needs JavaScript. Today: country loaf 40 at 4:30, baguette 60 at 5:00, croissant 80 at 5:10, focaccia 6 trays at 5:35, brioche 48 at 5:45, apple tart 5 at 6:15.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

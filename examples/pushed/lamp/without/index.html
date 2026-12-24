@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-finish="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicco, a rechargeable table lamp that tilts</title>
+<meta name="description" content="Chicco is a small rechargeable table lamp with a round opal glass head that tilts from straight up to fully sideways. 24 cm tall, 30 hours on low, €140.">
+<meta name="theme-color" content="#1d2430">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#where">Skip to the page</a>
+
+<header class="bar" id="bar">
+  <a class="bar-name" href="#top" tabindex="-1">Chicco</a>
+  <nav aria-label="Page">
+    <a href="#where">Tilt</a>
+    <a href="#battery">Battery</a>
+    <a href="#size">Size</a>
+  </nav>
+  <button class="bag-btn" id="bagOpen" type="button" hidden>Bag, <span id="bagCount">0</span></button>
+  <a class="pill" href="#buy">Buy, €140</a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="Chicco, try the tilt">
+  <img class="hero-still" id="still" src="img/hero.jpg" alt="" width="1280" height="800">
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div class="hero-text">
+    <h1><span class="wordmark">Chicco</span> A small table lamp with a head that tilts from straight up to fully sideways.</h1>
+    <p class="hero-act"><a class="pill light" href="#buy">Choose a finish</a> <span>€140, rechargeable</span></p>
+  </div>
+
+  <svg class="arc" id="arc" aria-hidden="true"><path id="arcPath"/><g id="arcTicks"></g><text id="arcUp" text-anchor="end">Straight up</text><text id="arcSide">Fully sideways</text></svg>
+
+  <div class="grab" id="grab"><span class="knob" id="knob"><span id="deg">50°</span></span></div>
+  <input class="vh" id="tilt" type="range" min="0" max="90" step="1" value="50" aria-label="Tilt of the lamp head in degrees, from straight up to fully sideways">
+
+  <button class="base" id="base" type="button" aria-pressed="true" aria-label="Touch the base: turns the lamp on and off, hold to dim"></button>
+  <input class="vh" id="dim" type="range" min="0" max="100" step="5" value="100" aria-label="Brightness">
+  <p class="hint" id="hint" aria-live="polite"><b id="hintState">On full</b><span id="hintText">Touch the base for off. Hold it to dim.</span></p>
+</section>
+
+<section class="where" id="where">
+  <figure class="w-up">
+    <img src="img/up.webp" width="900" height="1106" loading="lazy" alt="A brick red Chicco on a wooden shelf, head straight up, lighting the whole wall above it.">
+  </figure>
+  <h2>Where do you want the light?</h2>
+  <div class="w-up-t">
+    <svg class="glyph" data-a="0" viewBox="0 0 120 130" aria-hidden="true"><use href="#g-body"/><use class="g-head" href="#g-head"/></svg>
+    <h3>On the ceiling</h3>
+    <p>With the head straight up, the light climbs the wall, reaches the ceiling and comes back soft. This is the one for a room with people in it.</p>
+  </div>
+  <div class="w-ac-t">
+    <svg class="glyph" data-a="45" viewBox="0 0 120 130" aria-hidden="true"><use href="#g-body"/><use class="g-head" href="#g-head"/></svg>
+    <h3>Across the table</h3>
+    <p>Lean the head halfway and the light goes over the plates to the other side. It runs on its battery, so it can stand in the middle of dinner with no cable.</p>
+  </div>
+  <figure class="w-ac">
+    <img src="img/across.webp" width="1280" height="900" loading="lazy" alt="A dark green Chicco with its head at 45 degrees on a gingham tablecloth, lighting a bowl of clementines and two places set for dinner.">
+  </figure>
+  <figure class="w-si">
+    <img src="img/side.webp" width="1280" height="900" loading="lazy" alt="An aluminium Chicco seen from above with its head fully sideways, lighting the pages of an open book.">
+    <figcaption>
+      <svg class="glyph" data-a="90" viewBox="0 0 120 130" aria-hidden="true"><use href="#g-body"/><use class="g-head" href="#g-head"/></svg>
+      <h3>On the page</h3>
+      <p>Fully sideways, the light lands on the book next to it. The metal back of the head faces the other way, towards whoever is already asleep.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="joint">
+  <img src="img/joint.webp" width="990" height="990" loading="lazy" alt="Close view of the aluminium ball joint between the stem and the opal glass head.">
+  <div>
+    <h2>It turns on a ball</h2>
+    <p>The stem ends in an aluminium ball, and the glass head rides on it. Push the head over by hand and the light goes with it, anywhere from straight up to fully sideways.</p>
+    <p>The base is round and heavy, so the lamp stays standing with its head all the way out to one side.</p>
+  </div>
+</section>
+
+<section class="battery" id="battery">
+  <h2>30 hours on low, 8&nbsp;on full</h2>
+  <dl class="hours">
+    <div class="h-low" style="--h:30"><dt>Low</dt><dd>30 hours</dd><i></i></div>
+    <div class="h-full" style="--h:8"><dt>Full</dt><dd>8 hours</dd><i></i></div>
+    <div class="h-charge" style="--h:3"><dt>Charging by USB-C</dt><dd>3 hours</dd><i></i></div>
+  </dl>
+  <div class="touch">
+    <h3>The base is the switch</h3>
+    <p>Touch it to turn the lamp on. Keep your hand there to dim it. The light is warm, 2700 K.</p>
+  </div>
+</section>
+
+<section class="size" id="size">
+  <svg class="drawing" viewBox="34 34 316 296" role="img" aria-label="Side drawing of the lamp with the head in three positions. It is 24 centimetres tall and the base is 11 centimetres wide.">
+    <g class="d-ghost">
+      <g transform="translate(200 164) rotate(90)"><use href="#d-head"/></g>
+      <g transform="translate(200 164) rotate(45)"><use href="#d-head"/></g>
+    </g>
+    <path class="d-arc" d="M200 46 A118 118 0 0 1 318 164"/>
+    <path class="d-arc-tip" d="M312 154 L318 165 L324 154"/>
+    <g class="d-solid">
+      <path d="M194.500 280V174M205.500 280V174M193 174h14v-8h-14z"/>
+      <circle cx="200" cy="164" r="10.800"/>
+      <path d="M145 283q0-4 5-4h100q5 0 5 4v13q0 4-4 4H149q-4 0-4-4z"/>
+      <g transform="translate(200 164)"><use href="#d-head"/></g>
+    </g>
+    <g class="d-dim">
+      <path d="M92 60H112M92 300H112M102 60V300M145 312V322M255 312V322M145 317H255"/>
+      <text x="84" y="186" text-anchor="end">24 cm</text>
+      <text x="268" y="322">11 cm</text>
+    </g>
+  </svg>
+  <div>
+    <h2>Small, with a heavy foot</h2>
+    <dl class="spec">
+      <div><dt>Height</dt><dd>24 cm</dd></div>
+      <div><dt>Base</dt><dd>11 cm wide</dd></div>
+      <div><dt>Weight</dt><dd>900 g</dd></div>
+      <div><dt>Head</dt><dd>Opal glass, tilts 0 to 90°</dd></div>
+      <div><dt>Stem</dt><dd>Aluminium, with a ball joint</dd></div>
+      <div><dt>Light</dt><dd>Warm, 2700 K</dd></div>
+      <div><dt>Charging</dt><dd>USB-C, 3 hours</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <h2>Pick your Chicco</h2>
+  <form id="buyForm">
+    <fieldset class="trio">
+      <legend class="vh">Finish</legend>
+      <img src="img/trio.webp" width="1440" height="760" loading="lazy" alt="Three Chicco lamps in a row: raw aluminium with the head up, dark green tilted, brick red fully sideways.">
+      <label><input type="radio" name="finish" value="aluminium"><span>Raw aluminium</span></label>
+      <label><input type="radio" name="finish" value="green"><span>Dark green</span></label>
+      <label><input type="radio" name="finish" value="red" checked><span>Brick red</span></label>
+    </fieldset>
+    <div class="deal">
+      <p class="price">€140</p>
+      <p class="terms">Delivered in Italy in 3 days.<br>30 days to send it back.</p>
+      <button class="pill big" type="submit">Add <span id="buyName">brick red</span> to bag</button>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Chicco is made in a workshop near Brescia.</p>
+  <a href="#top">Back to the lamp</a>
+</footer>
+
+<dialog class="bag" id="bag" aria-labelledby="bagTitle">
+  <div class="bag-in">
+    <div class="bag-top"><h2 id="bagTitle">Your bag</h2><button type="button" id="bagClose">Close</button></div>
+    <ul id="bagList"></ul>
+    <p class="bag-total"><span>Total</span><strong id="bagTotal">€0</strong></p>
+    <button type="button" class="pill big" id="checkout">Check out</button>
+    <p class="bag-note" id="bagNote" role="status">Delivered in Italy in 3 days. 30 days to send it back.</p>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="g-body"><path d="M60 118V74" stroke="currentColor" stroke-width="5"/><rect x="32" y="112" width="56" height="12" rx="4" fill="currentColor"/><circle cx="60" cy="70" r="6.500" fill="currentColor"/></g>
+    <g id="g-head"><circle cx="60" cy="38" r="24" class="g-glass"/><path d="M39.200 50a24 24 0 0 0 41.600 0z" fill="currentColor"/><rect x="54" y="58" width="12" height="9" fill="currentColor"/></g>
+    <g id="d-head"><circle cx="0" cy="-58" r="46"/><path d="M-41.700 -34.800A48.200 48.200 0 0 0 41.700 -34.800Z"/><path d="M-11.800 -11V-5H11.800V-11"/></g>
+  </defs>
+</svg>
+<script src="lamp.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+look/
+.DS_Store
+__pycache__/

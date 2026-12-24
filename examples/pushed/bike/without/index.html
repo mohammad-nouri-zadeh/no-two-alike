@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Officina Ruota, bicycle repairs in Pavia</title>
+<meta name="description" content="Bicycle repair shop in Pavia. Puncture €9, brakes €15, gears €18, full service €65. Leave the bike before 10:00 and small repairs are ready the same evening.">
+<meta name="theme-color" content="#efb7a6">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/radio-canada-big.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#prices">Skip to prices</a>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="name" href="#top">Officina Ruota</a>
+    <nav aria-label="Page">
+      <a href="#prices">Prices</a>
+      <a href="#leave">Leaving a bike</a>
+      <a href="#loan">Loan bikes</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <a class="tel" href="tel:+390382000000">0382 000 000</a>
+  </div>
+
+  <div class="say">
+    <h1>Leave it before 10:00, <span>ride it home this evening.</span></h1>
+    <p class="intro">That goes for small repairs. Elena and Karim fix bicycles in Pavia, Tuesday to Saturday.</p>
+    <p class="status" id="status"><strong>Open Tuesday to Saturday, 8:30 to 18:30.</strong></p>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="rail" aria-hidden="true"><i class="post" style="--x:2%"></i></div>
+    <div class="bike" id="bike">
+      <div class="roll" aria-hidden="true">
+        <img class="l shadow" src="img/bike-shadow.webp" alt="" width="1260" height="696">
+        <img class="crank far" src="img/crank-far.webp" alt="">
+        <img class="wheel rear" src="img/wheel.webp" alt="">
+        <img class="wheel front" src="img/wheel.webp" alt="">
+        <img class="l body" src="img/body.webp" alt="" width="2280" height="1392">
+        <img class="l brake" src="img/brake.webp" alt="">
+        <img class="l drive" src="img/drive.webp" alt="">
+        <img class="crank near" src="img/crank-near.webp" alt="">
+        <img class="l lock" src="img/lock.webp" alt="">
+        <svg class="l marks" viewBox="-43 -112 190 116">
+          <circle class="m-puncture" cx="105.5" cy="-34.5" r="34"/>
+          <circle class="m-truing" cx="0" cy="-34.5" r="30.6"/>
+          <g class="leads">
+            <path data-for="truing" d="M-20 -58 L-15 -73"/>
+            <path data-for="gears" d="M1 -22 L38 -9"/>
+            <path data-for="service" d="M54 -80.5 L54 -93"/>
+            <path data-for="brakes" d="M91.5 -68 L108 -90"/>
+            <path data-for="puncture" d="M130 -57 L136 -73"/>
+          </g>
+          <g class="leads small">
+            <path data-for="truing" d="M-20 -58 L-22 -80"/>
+            <path data-for="gears" d="M1 -22 L38 -13"/>
+            <path data-for="service" d="M54 -80.5 L54 -99"/>
+            <path data-for="brakes" d="M91.5 -68 L101 -106"/>
+            <path data-for="puncture" d="M130 -57 L127 -80"/>
+          </g>
+        </svg>
+      </div>
+      <div class="tags" role="group" aria-label="Pick a repair to see its price">
+        <button type="button" data-job="truing"   style="--x:-13;--z:76"><span data-s="Wheel">Wheel truing</span><b>€20</b></button>
+        <button type="button" data-job="service"  style="--x:54;--z:97"><span data-s="Service">Full service</span><b>€65</b></button>
+        <button type="button" data-job="brakes"   style="--x:117;--z:94"><span data-s="Brakes">Brakes</span><b>€15</b></button>
+        <button type="button" data-job="puncture" style="--x:137;--z:77"><span data-s="Puncture">Puncture</span><b>€9</b></button>
+        <button type="button" data-job="gears"    style="--x:50;--z:8"><span data-s="Gears">Gears</span><b>€18</b></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticket" aria-live="polite">
+    <div class="t-empty"><strong>What is wrong with it?</strong> Pick a part of the bike and see the price here.</div>
+    <div class="t-full" hidden>
+      <p class="t-sum"><b data-total>€0</b> <span>plus parts</span></p>
+      <p class="t-jobs" data-jobs></p>
+      <p class="t-when" data-when></p>
+      <p><a href="#note">Put it on a note</a></p>
+    </div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="prices" id="prices">
+  <div class="p-top"><h2>What it costs and when it is ready</h2><p>Same evening means the bike is with us before 10:00. Tick what yours needs and we add it up below.</p></div>
+  <form id="list">
+    <label class="row"><input type="checkbox" value="puncture"><img src="img/c-puncture.webp" alt="" loading="lazy"><span class="job"><b>Puncture</b><small>The tyre is flat, or goes soft again after pumping.</small></span><span class="ready">Same evening</span><span class="eur">€9</span></label>
+    <label class="row"><input type="checkbox" value="brakes"><img src="img/c-brakes.webp" alt="" loading="lazy"><span class="job"><b>Brake adjustment</b><small>The brakes squeal, rub, or bite too late.</small></span><span class="ready">Same evening</span><span class="eur">€15</span></label>
+    <label class="row"><input type="checkbox" value="gears"><img src="img/c-gears.webp" alt="" loading="lazy"><span class="job"><b>Gear adjustment</b><small>The chain clatters, slips, or jumps to another gear.</small></span><span class="ready">Same evening</span><span class="eur">€18</span></label>
+    <label class="row"><input type="checkbox" value="truing"><img src="img/c-truing.webp" alt="" loading="lazy"><span class="job"><b>Wheel truing</b><small>The wheel wobbles from side to side when it spins.</small></span><span class="ready">Same evening</span><span class="eur">€20</span></label>
+    <label class="row"><input type="checkbox" value="service"><img src="img/c-service.webp" alt="" loading="lazy"><span class="job"><b>Full service</b><small>The whole bike needs going over.</small></span><span class="ready">Two days</span><span class="eur">€65</span></label>
+  </form>
+  <div class="deal">
+    <p class="promise">Parts are extra. We call you before doing anything that costs more than agreed.</p>
+    <div class="total">
+      <p class="t-line"><b data-total>€0</b><span data-jobs>Tick a repair to add it up.</span></p>
+      <p data-when></p>
+      <p class="acts"><a class="btn" href="tel:+390382000000">Call 0382 000 000</a><a class="btn ghost" href="#note">Write the note</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="leave" id="leave" aria-label="How to leave your bike">
+  <div class="day">
+    <div class="txt">
+      <h2>When we are open, bring it in</h2>
+      <p>Tuesday to Saturday, 8:30 to 18:30. With us before 10:00, a small repair is ready the same evening. A full service takes two days.</p>
+    </div>
+    <div class="line">
+      <div class="rail" aria-hidden="true"><i class="tape"></i><i class="post" style="--x:1.5%"></i></div>
+      <ol class="hours">
+        <li class="h-open"><b>8:30</b> We open</li>
+        <li class="h-ten"><b>10:00</b> Last moment for a repair the same evening</li>
+        <li class="h-shut"><b>18:30</b> We close</li>
+      </ol>
+      <p class="now" id="now" hidden></p>
+    </div>
+  </div>
+  <div class="night">
+    <div class="txt">
+      <h2>When we are closed, use the blue rail</h2>
+      <ol class="steps">
+        <li>Lock the bike to the blue rail outside.</li>
+        <li>Write a note saying what is wrong and how to reach you.</li>
+        <li>Drop the key and the note in the letterbox.</li>
+      </ol>
+    </div>
+    <div class="line" aria-hidden="true">
+      <div class="rail"><i class="post" style="--x:98.5%"></i></div>
+      <div class="box"><img src="img/box.webp" alt=""><img class="slip" src="img/note.webp" alt=""><img class="key" src="img/key.webp" alt=""></div>
+      <div class="bike parked">
+        <img class="l shadow" src="img/bike-shadow.webp" alt="">
+        <img class="crank far" src="img/crank-far.webp" alt=""><img class="wheel rear" src="img/wheel.webp" alt=""><img class="wheel front" src="img/wheel.webp" alt="">
+        <img class="l" src="img/body.webp" alt=""><img class="l" src="img/brake.webp" alt=""><img class="l" src="img/drive.webp" alt=""><img class="crank near" src="img/crank-near.webp" alt=""><img class="l" src="img/lock.webp" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="write" id="note">
+  <div class="w-txt">
+    <h2>Your note for the letterbox</h2>
+    <p>Fill it in here and print it, or copy the words onto any scrap of paper. This page sends nothing: the note reaches us when you drop it in with the key.</p>
+    <p class="acts"><button class="btn" type="button" id="print">Print the note</button><button class="btn ghost" type="button" id="copy">Copy the text</button></p>
+  </div>
+  <form class="paper" id="paper" autocomplete="on">
+    <p class="p-to">For Elena and Karim, Officina Ruota</p>
+    <label><span>My name</span><input id="n-name" name="name" type="text" autocomplete="name"></label>
+    <label><span>My phone</span><input id="n-tel" name="tel" type="tel" autocomplete="tel"></label>
+    <label><span>My bike</span><input id="n-bike" name="bike" type="text" placeholder="Colour or make"></label>
+    <label><span>Please do</span><textarea id="n-what" name="what" rows="3" placeholder="What is wrong with it"></textarea></label>
+    <p class="p-end">Call me before doing anything that costs more<span data-agreed> than agreed</span>.</p>
+  </form>
+</section>
+
+<section class="loan" id="loan">
+  <div class="l-txt">
+    <h2>Take one of ours while we fix yours</h2>
+    <p>We lend you an old city bike, free, for as long as yours is in repair. There are four of them.</p>
+  </div>
+  <div class="four" role="img" aria-label="Drawing of four old city bikes in a row">
+    <div class="lb"><img class="wheel rear" src="img/wheel-s.webp" alt=""><img class="wheel front" src="img/wheel-s.webp" alt=""><img class="l" src="img/loan0.webp" alt=""></div>
+    <div class="lb"><img class="wheel rear" src="img/wheel-s.webp" alt=""><img class="wheel front" src="img/wheel-s.webp" alt=""><img class="l" src="img/loan1.webp" alt=""></div>
+    <div class="lb"><img class="wheel rear" src="img/wheel-s.webp" alt=""><img class="wheel front" src="img/wheel-s.webp" alt=""><img class="l" src="img/loan2.webp" alt=""></div>
+    <div class="lb"><img class="wheel rear" src="img/wheel-s.webp" alt=""><img class="wheel front" src="img/wheel-s.webp" alt=""><img class="l" src="img/loan3.webp" alt=""></div>
+  </div>
+</section>
+</main>
+
+<footer class="find" id="find">
+  <h2><span>Via dell’Esempio 14,</span> <span>Pavia</span></h2>
+  <div class="f-grid">
+    <div>
+      <p class="f-tel"><a href="tel:+390382000000">0382 000 000</a></p>
+      <p>Ask for Elena or Karim.</p>
+      <p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Via+dell%27Esempio+14+Pavia" rel="noopener">Open the address in Maps</a></p>
+    </div>
+    <table>
+      <caption>Opening hours</caption>
+      <tbody id="week">
+        <tr data-d="1" class="shut"><th scope="row">Monday</th><td>Closed</td></tr>
+        <tr data-d="2"><th scope="row">Tuesday</th><td>8:30 to 18:30</td></tr>
+        <tr data-d="3"><th scope="row">Wednesday</th><td>8:30 to 18:30</td></tr>
+        <tr data-d="4"><th scope="row">Thursday</th><td>8:30 to 18:30</td></tr>
+        <tr data-d="5"><th scope="row">Friday</th><td>8:30 to 18:30</td></tr>
+        <tr data-d="6"><th scope="row">Saturday</th><td>8:30 to 18:30</td></tr>
+        <tr data-d="0" class="shut"><th scope="row">Sunday</th><td>Closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rail" aria-hidden="true"></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

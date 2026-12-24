@@ -1,0 +1,7 @@
+{
+  "name": "chicco-lamp",
+  "opening": "working-tool", "nav": "at-the-end", "headline": "bottom-right", "action": "inside-the-tool",
+  "flow": "pinned-and-passing", "ground": "two-grounds", "voice": "wide", "media": "modelled-still", "ending": "practical-facts",
+  "fonts": ["Pathway Extreme"],
+  "signature": "Tilt the glass head and its real light swings from the ceiling round to the wall and table"
+}

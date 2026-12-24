@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today’s bake, Thursday</title>
+<meta name="theme-color" content="#30536e">
+<meta name="description" content="What goes in the oven next, how many, and what is already done.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/paytone-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/asap.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <time class="clock" id="clock"></time>
+  <p class="day"><b id="day"></b><span id="opens"></span></p>
+  <button class="ring" id="ring" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a5.6 5.6 0 0 0-5.6 5.6c0 5-2.2 6.6-2.2 8h15.6c0-1.4-2.2-3-2.2-8A5.6 5.6 0 0 0 12 3.2Z"/><path d="M9.8 19.6a2.3 2.3 0 0 0 4.4 0"/><path class="off" d="M4 3.5 20 20.5"/></svg><span></span></button>
+  <button class="undo" id="undo" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4.5 9.5H14a5.3 5.3 0 0 1 0 10.6H9.5"/></svg><span></span></button>
+</header>
+<main>
+  <section class="ovens" id="ovens" aria-label="Ovens"></section>
+  <section class="bake" aria-label="Today’s bake"><ol id="list"></ol></section>
+  <section class="orders" aria-labelledby="oh"><h2 id="oh">Set aside</h2><ul id="orders"></ul></section>
+</main>
+<p class="sr" id="say" role="status" aria-live="polite"></p>
+<noscript>This screen needs JavaScript to keep time and remember ticks.</noscript>
+<script src="day.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

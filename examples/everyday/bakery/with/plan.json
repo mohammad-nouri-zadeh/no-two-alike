@@ -1,0 +1,7 @@
+{
+  "name": "bakery-4am-two-ovens",
+  "opening": "trade-document", "nav": "edge-tabs", "headline": "answer-first", "action": "own: one big button at the foot of each oven",
+  "flow": "single-screen", "ground": "white", "voice": "condensed", "media": "the-interface", "ending": "just-stops",
+  "fonts": ["Archivo"],
+  "signature": "The screen is the two ovens side by side; a loaded oven fills with ember orange that drains as the bake's minutes run out, and the set-aside orders travel with the bake."
+}

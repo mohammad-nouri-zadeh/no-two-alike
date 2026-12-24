@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Officina Ruota · Bicycle repair in Pavia</title>
+<meta name="description" content="Bicycle repairs by Elena and Karim, Via dell'Esempio 14, Pavia. Prices, turnaround times and how to drop off your bike.">
+<style>
+:root{--paper:#f4f1ea;--ink:#17212b;--blue:#1d4ed8;--soft:#56616c;--line:#d5cfc2;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--blue)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3rem,11vw,5.5rem);text-transform:uppercase}
+h2{font-size:2rem;margin-bottom:1.25rem}
+h3{margin:0 0 .25rem;font-size:1.1rem}
+p{margin:.4rem 0}
+header.wrap{padding-top:2.5rem;padding-bottom:2rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.wheel{width:11rem;flex:none;color:var(--blue)}
+.lead{font-size:1.25rem;max-width:30rem}
+nav{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+nav a{border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;padding:.45rem .9rem;border-radius:2rem}
+nav a:hover{background:var(--ink);color:var(--paper)}
+.strip{background:var(--ink);color:#fff;padding:1rem 0}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem}
+.strip a{color:#fff}
+section{padding:3rem 0 0}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+caption{text-align:left;color:var(--soft);padding-bottom:.75rem}
+th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--line);font-weight:400;vertical-align:baseline}
+thead th{font-size:.85rem;font-weight:700;border-bottom:2px solid var(--ink)}
+td.price,th.price{text-align:right;white-space:nowrap}
+td.price{font-size:1.35rem;font-weight:700}
+.note{border-left:4px solid var(--blue);padding-left:1rem;margin-top:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.card{background:var(--card);padding:1.25rem 1.4rem;border-top:6px solid var(--ink)}
+.card.rail{border-top-color:var(--blue)}
+ol{padding-left:1.2rem;margin:.75rem 0 0}
+li{margin:.35rem 0}
+address{font-style:normal}
+.big{font-size:1.6rem;font-weight:700}
+footer{margin-top:3.5rem;border-top:1px solid var(--line);padding:1.25rem 0 2rem;color:var(--soft);font-size:.9rem}
+@media (max-width:34rem){.wheel{display:none}th,td{padding:.7rem .6rem}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <p>Bicycle repair in Pavia</p>
+      <h1>Officina Ruota</h1>
+      <p class="lead">Elena and Karim fix your bike, and lend you an old city bike for free while they do it.</p>
+    </div>
+    <svg class="wheel" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" stroke="#17212b" stroke-width="11"/>
+      <circle cx="100" cy="100" r="80" stroke-width="4"/>
+      <path stroke-width="1.5" d="M100 20V180M20 100H180M43 43L157 157M157 43L43 157M69 26L131 174M131 26L69 174M26 69L174 131M174 69L26 131"/>
+      <circle cx="100" cy="100" r="11" fill="#17212b" stroke="none"/>
+    </svg>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#prices">Prices and times</a>
+    <a href="#drop-off">Leaving your bike</a>
+    <a href="#find">Find us</a>
+  </nav>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span><strong>Tuesday to Saturday</strong>, 8:30–18:30</span>
+    <span>Via dell'Esempio 14, Pavia</span>
+    <a href="tel:+390382000000">0382 000 000</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="prices">
+    <h2>Prices and times</h2>
+    <table>
+      <caption>Parts are extra.</caption>
+      <thead><tr><th scope="col">Repair</th><th scope="col" class="price">Price</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Puncture</th><td class="price">€9</td></tr>
+        <tr><th scope="row">Brake adjustment</th><td class="price">€15</td></tr>
+        <tr><th scope="row">Gear adjustment</th><td class="price">€18</td></tr>
+        <tr><th scope="row">Wheel truing</th><td class="price">€20</td></tr>
+        <tr><th scope="row">Full service <strong>· takes two days</strong></th><td class="price">€65</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <p><strong>Small repairs:</strong> leave your bike before 10:00 and it's ready the same evening.</p>
+      <p><strong>No surprises:</strong> we call you before doing anything that costs more than agreed.</p>
+    </div>
+  </section>
+
+  <section id="drop-off">
+    <h2>Leaving your bike</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>When we're open</h3>
+        <p>Bring it in, Tuesday to Saturday, 8:30–18:30. Before 10:00 if you want a small repair back that evening.</p>
+      </div>
+      <div class="card rail">
+        <h3>When we're closed</h3>
+        <ol>
+          <li>Lock your bike to the <strong>blue rail</strong> outside.</li>
+          <li>Drop the key in the <strong>letterbox</strong>.</li>
+          <li>Put a note in with it. We suggest your name, phone number and what's wrong.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Need to get around?</strong> We have four old city bikes to lend, free while yours is in repair. <a href="tel:+390382000000">Call us</a> to ask if one is available.</p>
+    </div>
+  </section>
+
+  <section id="find">
+    <h2>Find us</h2>
+    <div class="grid">
+      <div class="card">
+        <address>
+          <h3>Officina Ruota</h3>
+          <p>Via dell'Esempio 14<br>Pavia</p>
+          <p class="big"><a href="tel:+390382000000">0382 000 000</a></p>
+        </address>
+      </div>
+      <div class="card">
+        <h3>Opening hours</h3>
+        <p>Tuesday to Saturday: 8:30–18:30<br>Sunday and Monday: closed</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Officina Ruota · Via dell'Esempio 14, Pavia</div></footer>
+</body>
+</html>
