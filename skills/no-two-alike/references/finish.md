@@ -39,7 +39,7 @@ The last tenth is where a page stops looking generated. Go through this when the
 ## When it is passed on
 
 - A title that says what it is, a description of one sentence, `lang`, an icon that belongs to the page (SVG, plus a 180px PNG for phones), a theme colour.
-- A share picture of 1200 by 630 with the subject and the name in it, made for that size: `look.mjs --share share.jpg`. Set `og:title`, `og:description`, `og:image` (a full address) and `twitter:card`.
+- A share picture of 1200 by 630 with the subject and the name in it, made for that size: `look.mjs index.html --share share.jpg`. If the first screen is cut there, photograph a small `share.html` made for it. Set `og:title`, `og:description`, `og:image` (a full address) and `twitter:card`.
 - Selected text, scrollbar and the area behind the page when it is pulled too far have a colour that fits.
 - A page of facts (menu, prices, hours) prints on one sheet.
 

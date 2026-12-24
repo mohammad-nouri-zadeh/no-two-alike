@@ -34,6 +34,14 @@ A page of good sections is still a pile of slabs if nothing connects them. Name 
 
 **Fewer screens, all finished.** Four to six screens that each have a composition of their own beat ten of which three are good. Put the remaining facts together in one dense, well-set block instead of giving each a section.
 
+## On a screen for work
+
+Somebody looks at it a hundred times, with one question each time. It needs no entrance and no show, but it needs a picture too: the real things in their present state, in their true number and place. The words and the buttons sit on them.
+
+> **A harbour office.** The usual answer is six equal cards, each with a big number, a grey line and a button: "Berths taken: 9". Better: the quay itself, drawn from above and as wide as the screen, twelve berths, nine boats at their real lengths. The one that has to leave next already points out to sea. Press a boat and it goes, and the gap says the rest.
+
+If the screen is cards, you have designed the software and not the work. Ask where these things stand in the real room, draw that, and let a finished thing move to where it now is. Then check that it stays quick: the next step readable from across the room, one press for each act, and a way back.
+
 ## Storyboard
 
 Draw the page as frames before you write code, on desktop and on phone. One line per frame: what fills the screen, where the subject is and at what size, the one thing that leads and what stays still, what has changed since the last frame, the words (rarely more than 25), what crosses into the next frame. Start each frame where the eye was left by the one before.

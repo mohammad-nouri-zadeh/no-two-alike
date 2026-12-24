@@ -85,6 +85,7 @@ async function meta(name) {
       weights: [...new Set([...t.matchAll(/^\s+weight: (\d+)/gm)].map((x) => +x[1]))].sort((a, b) => a - b),
       italic: /style: "italic"/.test(t),
       designer: (t.match(/^designer: "([^"]+)"/m)?.[1] ?? 'unknown').split(', ').slice(0, 2).join(', '),
+      copyright: t.match(/copyright: "([^"]+)"/)?.[1],
     };
   }
   return null;
@@ -233,7 +234,11 @@ async function bring() {
       }
       sheet += face.replace(url, saved.get(url)) + '\n';
     }
-    const licence = a.meta && (await get(a.meta.licenceUrl));
+    let licence = a.meta && (await get(a.meta.licenceUrl));
+    if (!licence && a.meta?.licence === 'OFL' && a.meta.copyright) { // some folders have no copy: take the same text from another font
+      const same = await get(`${RAW}ofl/inter/OFL.txt`);
+      if (same) licence = same.replace(/^.*\n/, a.meta.copyright + '\n');
+    }
     if (licence) writeFileSync(join(out, `${slug}-licence.txt`), licence);
     else console.log(`${name}: could not fetch the licence text. Add it by hand; ${a.meta?.licence || 'the licence'} asks for it.`);
     console.log(`${name}: ${saved.size} file(s), ${a.meta?.licence || 'licence unknown'}, by ${a.meta?.designer || 'unknown'}`);

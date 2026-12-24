@@ -18,7 +18,8 @@ Open the pictures afterwards: a clean report does not mean that the page is good
   node look.mjs "index.html?state=empty" --out look-empty          one run for each state that matters
   node look.mjs index.html --do "click text=Menu" --out look-menu  the same for a state without an address
   node look.mjs index.html --film 20-45          only a finer film of that part of the scroll
-  node look.mjs index.html --share share.jpg     only a 1200x630 picture for links, of the page or of a card made for it
+  node look.mjs index.html --share share.jpg     only a 1200x630 picture for links. If the first screen does not fit into that
+                                                 size, make a small share.html with the thing and the name, and give that
   node look.mjs --compare a.html b.html c.html   only the first screens next to each other
 A page is a file, a folder with an index.html, or an address such as http://localhost:3000.
 
@@ -39,6 +40,7 @@ In the folder
   film.png, film-phone.png   the page at 11 scroll positions on one sheet (over time when it fits one screen)
   desktop.png, phone.png     the first screen       desktop-step-1.png ...  full-size views on the way down
   desktop-full.png ...       the whole page. Fixed bars sit in the middle and pinned scenes look empty: that is normal
+  mute.png                   the first screen without its words
   squint.png                 the first screen small, grey and out of focus
   do.png, do-phone.png       one picture after each step of --do
   look.json                  all measurements, also those that are not printed
@@ -367,8 +369,16 @@ async function photograph(url, { name, w, h, phone = false, film = true, steps =
     const shares = await Promise.all(frames.map((f) => dark('covers', f.src, r.facts.ground)));
     r.groundShare = shares.reduce((a, b) => a + b, 0) / (shares.length || 1);
   }
-  if (facts) r.words = await ask(page, 'words');
+  if (facts) r.said = await ask(page, 'words');
   r.legible = await ask(page, 'legible');
+  if (name === 'desktop') { // last, because it changes the page
+    await ask(page, 'go', 0);
+    await ask(page, 'mute');
+    await settle(page, { least: 200, limit: 1200 });
+    const mute = await jpeg(page);
+    write(join(out, 'mute.png'), mute);
+    r.shape = await dark('shape', mute);
+  }
   await ctx.close();
   if (!film) return r;
 
@@ -620,7 +630,7 @@ const DULL = /^(document|untitled|index|home|test|title|vite|react|next\.?js|cre
 
 // Most important first. Findings are printed in this order.
 const ORDER = ['error', 'stuck', 'overlap', 'unseen', 'sideways', 'broken-picture', 'facts', 'no-script', 'contrast', 'contrast-picture', 'keyboard', 'nowhere',
-  'lost-links', 'silent', 'forever', 'calm', 'targets', 'alt', 'font-missing', 'filler', 'head', 'share', 'still', 'same-entrance', 'dead-scroll', 'pointer',
+  'mute', 'lost-links', 'silent', 'forever', 'calm', 'targets', 'alt', 'font-missing', 'filler', 'head', 'share', 'still', 'same-entrance', 'dead-scroll', 'pointer',
   'jump', 'weight', 'soft', 'empty-canvas', 'font-default', 'font-local', 'tiny', 'small', 'scraps', 'caps', 'kicker', 'dots', 'gradient-text'];
 
 function judge(r, mode, folder) {
@@ -637,6 +647,10 @@ function judge(r, mode, folder) {
   judgeHead(r.desktop.head, mode, folder, add);
   judgeMovement(r, mode, add);
   judgeWeight(r, add);
+  const shape = r.desktop.shape;
+  if (shape && (shape.empty || (shape.straight > 0.75 && shape.drawn < 0.17))) {
+    add('look', 'mute', `Without its words the first screen is ${shape.empty ? 'empty' : 'only boxes and lines'} (mute.png). The idea is not in the picture yet`);
+  }
   if (r.desktop.groundShare > 0.3) { // only when it can really be seen
     const [x, y, z] = r.desktop.facts.ground.map((v) => v / 255), max = Math.max(x, y, z), min = Math.min(x, y, z), light = (max + min) / 2;
     const cream = light > 0.86 && light < 0.985 && x >= y && y > z && max - min > 0.015 && max - min < 0.12;
@@ -796,6 +810,7 @@ function report(r, findings) {
   if (r.steps) print('  do.png           Did every step do what you meant?');
   print(`  film.png         ${d.time ? 'Does the page arrive well, and does anything happen?' : 'Is every stop composed? Does anything carry on from one screen to the next? What happens?'}
   desktop.png      Clear in two seconds what this is? What would a visitor tell a friend about?
+  mute.png         The first screen without its words. Could a stranger still tell whose page it is?
   squint.png       One clear subject, or an even grey spread?
   film-phone.png   Made for the phone, or squeezed into it?`);
 }
@@ -856,7 +871,7 @@ async function lookAt(target) {
     ]),
   ]);
   if (r.desktop.failed && r.phone.failed) die(r.desktop.failed);
-  if (facts) r.facts = checkFacts(facts, r.desktop.words);
+  if (facts) r.facts = checkFacts(facts, r.desktop.said);
   const all = Object.assign(r, sizes), findings = judge(all, mode, folder);
   r.sizes = sizes;
   saveJson(r, findings, mode);

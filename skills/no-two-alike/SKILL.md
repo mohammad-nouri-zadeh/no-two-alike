@@ -66,7 +66,7 @@ Read [references/moment.md](references/moment.md). Write two sentences:
 
 Then draw the storyboard: one line per screen, for desktop and phone. Everything else on the page stays quiet around the moment.
 
-On an *operate* screen the moment is the one thing this screen shows better than any other tool could, and it moves only when something has changed.
+On an *operate* screen the moment is the one thing this screen shows better than any other tool could: draw the real things in their present state instead of writing it into cards. It moves only when something has changed.
 
 ### 4. Write the words
 
@@ -136,12 +136,13 @@ It photographs desktop, phone and the whole way down the page, and measures smal
 
 Then **open the pictures**. The script cannot see ugly. Ask in this order:
 
-1. `squint.png`: is there one clear subject, or an even grey spread?
-2. The first screen: does it say what this is, without reading small text?
-3. `film.png`: at every stop, is this a picture you would keep? Does something carry on from each screen to the next? Does something *happen*? Which screens are only filler?
-4. `film-phone.png`: designed, or squeezed?
-5. At full size: overlaps, cut words, a bump in a curve, an object floating over its shadow, a control you cannot read on its background, a picture that looks raw?
-6. The brief again, next to the pictures: is every fact there, and does the thing look the way it was described? If the brief says a round glass ball, a handsome dome is wrong.
+1. `mute.png`: the first screen without its words. Could a stranger still tell whose page this is? If only boxes and lines are left, the idea lives in the text, and the page will look like all others. Go back to step 3 and put the thing itself there.
+2. `squint.png`: is there one clear subject, or an even grey spread?
+3. The first screen: does it say what this is, without reading small text?
+4. `film.png`: at every stop, is this a picture you would keep? Does something carry on from each screen to the next? Does something *happen*? Which screens are only filler?
+5. `film-phone.png`: designed, or squeezed?
+6. At full size, and once more after pressing the main controls (`--do`): overlaps, cut words, something pushed out of the screen, a bump in a curve, an object floating over its shadow, a control you cannot read on its background, a picture that looks raw?
+7. The brief again, next to the pictures: is every fact there, and does the thing look the way it was described? If the brief says a round glass ball, a handsome dome is wrong.
 
 Repeat until a round finds nothing serious. Expect two or three rounds.
 

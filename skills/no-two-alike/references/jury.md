@@ -6,7 +6,7 @@ You made the page, so you see what you meant. This file is for seeing what is th
 
 **Best:** another agent, if you can start one. Never give it your plan or your reasons, and do not say that you made the page.
 
-1. *Pictures only.* Give it `film.png` and `film-phone.png` and ask: What is this? What can I do here? What runs through the page? Which frame is the high point? Compare the answers with your plan. If they do not match, the idea does not come through, and no score matters yet.
+1. *Pictures only.* First `mute.png`, the first screen without its words: whose page could this be? Then `film.png` and `film-phone.png`: What is this? What can I do here? What runs through the page? Which frame is the high point? Compare the answers with your plan. If they do not match, the idea does not come through, and no score matters yet.
 2. *Then the brief,* the first screens, a full-size stop, the address of the page and this file. Ask for the report below. A friendly question gets a friendly answer, so ask "what costs it the most points?", not "is it good?".
 
 **Alone:** close the code. Open only the pictures, phone first. Write the four numbers down before the reasons. Then look for the evidence. Most makers give themselves about one point too much, so if you want to write 8, write 7 and find out what is missing.
