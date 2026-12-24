@@ -10,6 +10,7 @@ This file comes from a real redesign that went through fifteen rounds. These are
 - **"More like Apple" is about the finish:** calm, exact, few colours, things that respond. When we copied Apple's own pieces (rings, floating pill bar), they were rejected as copies. Take the quality, then make the form from the product itself: here, a navigation line made from the same strand as the logo.
 - **"Less colour", then "a little more colour"** is not a contradiction. The answer was colour with a job: one blue for what you can press, red for late, green for done, everything else neutral.
 - **Glass needs something behind it.** Grey see-through boxes on a grey sheet are only grey boxes. Use one pane with something worth seeing beneath it, or a solid surface.
+- **What they undo or change by hand is a comment too.** Look at the difference before the next round, and keep it.
 - **"This is good, don't spend more time on it"** freezes that part. Leave it exactly as it is, even while you redo what is around it.
 
 ## Working

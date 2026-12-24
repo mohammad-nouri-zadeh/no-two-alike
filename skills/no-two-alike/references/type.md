@@ -27,7 +27,7 @@ node <skill>/scripts/fonts.mjs find --class "Sans/Grotesque" --feel "Loud" --axi
 node <skill>/scripts/fonts.mjs find --feel "Calm" --script persian
 ```
 
-It uses the scores Google Fonts publishes for feeling, class and drawing quality. It skips badly drawn fonts, the ones models always reach for, and the ones in your last builds. A score is a hint, not a verdict. Near ties are shuffled, so run it twice if nothing fits.
+It uses the scores Google Fonts publishes for feeling, class and drawing quality. It skips badly drawn fonts, the ones models always reach for, and the ones in your last twelve builds. From the fonts that fit well it draws a few by chance, so that the same subject does not always get the same font. A score is a hint, not a verdict. Run it again if nothing speaks to you, and try a second class: the right voice is often next to the one you first thought of.
 
 Other good places: Fontshare, Velvetyne, Collletttivo, The League of Moveable Type, and foundries' free cuts. Read each licence: free to download does not always mean free to use on a client's site.
 
@@ -48,11 +48,10 @@ From voice card to class (always add `--feel` too, or the list is hardly ranked)
 ## 4. Look at the real words
 
 ```sh
-node <skill>/scripts/fonts.mjs proof --words "The real headline" --text "A real sentence with €19.50 and 07:30" --fonts "A,B,C,D,E" --out proof.html
-node <skill>/scripts/look.mjs proof.html --out look-type
+node <skill>/scripts/fonts.mjs proof --words "The real headline" --text "A real sentence with €19.50 and 07:30" --fonts "A,B,C,D,E,F" --out proof.png
 ```
 
-Judge the picture, not the name:
+Each block shows the headline in normal and bold, in its narrowest and widest cut if it has one, and the sentence at 18 and 14px. If normal and bold look the same, the family has only one weight. Judge the picture, not the name:
 
 - Is the word shape good? Some headlines are ugly in a good font because of two letters in them. Try another font, or another word.
 - Does one letter carry character (a, g, R, y, 2)? Then set it large and leave everything else plain.
@@ -72,7 +71,8 @@ A monospace is for code and for columns that must line up. It does not make some
 - Weight before size, size before colour. If you need all three, the hierarchy is unclear.
 - Do not set one word of a headline in another colour or in italics for effect. Do not letter-space capitals as labels.
 - Break a headline where a person would breathe, and check the break at every width.
-- Load it properly: `woff2`, a subset, `font-display: swap`, and a fallback with `size-adjust` so the page does not jump. Keep the licence file beside the font.
+- Very large type is a picture. Set it by eye: tighten it, check the pairs that gape (To, Av, r,), let a comma or a quote hang outside the edge.
+- Bring it home with `fonts.mjs get --fonts "Name"`. It saves the `woff2` files, the licence and a `fonts.css` with a stand-in of the same measure, so that the page does not jump while the font loads. Ask only for the weights you use (`--weights 400,700`), or for the range of a variable font.
 
 ## When a plain font is right
 

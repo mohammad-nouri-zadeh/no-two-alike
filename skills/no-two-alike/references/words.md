@@ -19,6 +19,10 @@ Generated pages are covered in little text: a label over every heading, a captio
 
 Small text that earns its place: units, table headings, form help, legal lines, credits, axis labels. Keep these at 13 or 14px or more, in full contrast, and next to the thing they explain.
 
+## Enough to decide
+
+Deleting is not the goal. A page with five lovely words and no price sends people away, and a bare page is as unfinished as a crowded one. Before you stop deleting, ask what this visitor still needs in order to decide or to do it: what it costs, how long it takes, how big it is, what happens if it goes wrong, how to reach someone. Every fact in the brief has a place, at a size that can be read.
+
 ## Writing it
 
 - Say what it is and what happens next. A first-time visitor should know both in about three seconds.
@@ -29,6 +33,16 @@ Small text that earns its place: units, table headings, form help, legal lines, 
 - Sentence case. Few exclamation marks. Avoid dashes as decoration.
 - Errors say what happened and what to do. Empty screens offer the first step.
 - In another language, write it natively. Allow for 30% longer words, and check dates, decimals and currency.
+
+## Give it a voice
+
+Among award winners the words make almost as much difference as the design. What helps:
+
+- **Decide who speaks, and to whom.** Two mechanics, to someone with a flat tyre at eight in the morning. Not "a passionate team", to "customers". Write the first sentence as that person would say it across the counter.
+- **Give the odd facts room.** The key in the letterbox, the flour that did not arrive, the four old bicycles: details like these are why people believe the rest. They deserve a picture or a large sentence, not a line in a list.
+- **Say the limit out loud** when the brief contains one: what they do not do, when they are shut, what costs extra. It sounds like a person.
+- **One sentence to remember.** Read the page once and close it. If no sentence stays, write one.
+- Words and picture share the work. If the picture shows the tilt, the words say what it is good for.
 
 ## Honest content
 
