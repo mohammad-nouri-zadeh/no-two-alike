@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Truculenta:opsz,wdth,wght@12..72,75..125,100..900&family=Cossette+Titre:wght@400;700&family=Anybody:wdth,wght@50..150,100..900&family=Alumni+Sans:wght@100..900&family=League+Gothic:wdth@75..100&family=Hubot+Sans:wdth,wght@75..125,200..900&family=Vend+Sans:wght@300..700&display=block">
+<style>
+body{margin:0;background:#a5402c;color:#d8705a;font-family:sans-serif}
+.row{position:relative;height:330px;border-bottom:3px solid #7d2c1d;overflow:hidden}
+.w{position:absolute;bottom:0;white-space:pre;line-height:1}
+.name{position:absolute;left:8px;top:6px;font:14px sans-serif;color:#fff}
+svg{position:absolute;overflow:visible}
+</style>
+<body><script>
+const S=10.5 // px per cm
+const words=[['Ch','cco',30],['S','t up',0],['Lean ','n',45],['D','m',45],['L','e down',90],['P','ck one',25]]
+const fonts=[
+ ['Truculenta','"wdth" 75,"wght" 700,"opsz" 72'],['Truculenta','"wdth" 90,"wght" 800,"opsz" 72'],
+ ['Cossette Titre','"wght" 700'],['Anybody','"wdth" 60,"wght" 800'],['Alumni Sans','"wght" 800'],['League Gothic','"wdth" 100'],['Hubot Sans','"wdth" 75,"wght" 800'],['Vend Sans','"wght" 700']]
+function lamp(a){return `<g fill="#c24b34"><rect x="-5.5" y="-2.4" width="11" height="2.4" rx=".3"/><rect x="-.6" y="-11.8" width="1.2" height="9.6"/></g><circle cx="0" cy="-12.6" r="1.1" fill="#ccc"/><g transform="translate(0,-12.6) rotate(${a})"><path d="M-.9 -.6 L.9 -.6 L2.6 -2.6 L-2.6 -2.6Z" fill="#c24b34"/><circle cx="0" cy="-6.6" r="4.8" fill="#fff4df"/></g>`}
+document.fonts.ready.then(async()=>{
+ for(const [f] of fonts) await document.fonts.load(`700 100px "${f}"`)
+ for(const [f,v] of fonts){
+  const row=document.createElement('div');row.className='row';row.innerHTML=`<div class=name>${f} ${v}</div>`;document.body.append(row)
+  const c=document.createElement('canvas').getContext('2d')
+  // measure x-height by DOM: use canvas with same font (weight only) so do a span with variation
+  const probe=document.createElement('span');probe.style.cssText=`position:absolute;visibility:hidden;font:700 1000px "${f}";font-variation-settings:${v};line-height:1;white-space:pre`;document.body.append(probe)
+  c.font=`700 1000px "${f}"`;c.fontVariationSettings=v
+  const m=c.measureText('x');const xh=m.actualBoundingBoxAscent
+  const fs=12.6*S/(xh/1000)
+  let x=20
+  for(const [l,r,a] of words){
+    const mk=t=>{const e=document.createElement('div');e.className='w';e.textContent=t;e.style.cssText+=`font:700 ${fs}px "${f}";line-height:1;font-variation-settings:${v}`;row.append(e);return e}
+    const L=mk(l),R=mk(r)
+    const c2=c;c2.font=`700 ${fs}px "${f}"`;const mt=c2.measureText('x');
+    const base=(e)=>{e.style.bottom='auto';const asc=mt.fontBoundingBoxAscent,desc=mt.fontBoundingBoxDescent;const top=300-( (fs-(asc+desc))/2+asc );e.style.top=top+'px'}
+    base(L);base(R)
+    const lw=L.getBoundingClientRect().width,rw=R.getBoundingClientRect().width
+    const gl=4.4*S, gr=(a>=80?12:4.4)*S
+    L.style.left=x+'px';const lx=x+lw+gl;R.style.left=lx+gr+'px'
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.style.left=lx+'px';s.style.top='300px';s.setAttribute('width',1);s.setAttribute('height',1);s.innerHTML=`<g transform="scale(${S})">${lamp(a)}</g>`;row.append(s)
+    x=lx+gr+rw+50
+  }
+  probe.remove()
+ }
+ document.title='ready'
+})
+</script>

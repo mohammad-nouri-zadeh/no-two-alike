@@ -1,0 +1,17 @@
+{
+  "name": "Officina Ruota, one day on the wall",
+  "opening": "object-cropped",
+  "nav": "at-the-end",
+  "headline": "plain-title",
+  "action": "in-each-row",
+  "movement": "time-passes",
+  "flow": "one-long-drawing",
+  "ground": "turns-on-the-way",
+  "voice": "slab",
+  "media": "own: the shop's wall lit live by sun and street lamp; the day's things are the shadows they throw on it",
+  "ending": "one-sentence",
+  "fonts": ["Besley"],
+  "moment": "You press a repair and the sun carries the shadow of the shop's wheel across the wall for exactly as long as that repair takes: to this evening for a puncture, through two nights for a full service.",
+  "thread": "The shadow of a wheel: at 8:30 the shop's sign in low sun, through the day it crosses the wall, at night it is the wheel of your own bike at the blue rail, thrown by the street lamp, and then it is morning again.",
+  "facts": ["€9", "€15", "€18", "€20", "€65", "two days", "10:00", "8:30", "18:30", "Tuesday", "Saturday", "Elena", "Karim", "Via dell'Esempio 14", "Pavia", "0382 000 000", "blue rail", "letterbox", "note", "key", "four", "free", "parts are extra", "same evening"]
+}

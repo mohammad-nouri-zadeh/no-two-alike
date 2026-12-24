@@ -1,0 +1,17 @@
+{
+  "name": "Bakery, the floured bench",
+  "opening": "own: the baker's bench from straight above, floured: the dough that goes in next lies on it largest, cut by the top edge",
+  "nav": "none-needed",
+  "headline": "own: the number of pieces to load next, as large as the dough",
+  "action": "own: one dark press under each thing that can be moved now",
+  "movement": "own: a dough that is loaded leaves its dark outline in the flour, and the bread comes back into it as its minutes pass",
+  "flow": "own: in the ovens, next and later from left to right on one bench, every bake in one place only",
+  "ground": "own: white flour sifted over a dark green stone bench, bare along the front and where the rye would be",
+  "voice": "humanist-sans",
+  "media": "cut-outs",
+  "ending": "own: the bare front edge of the bench, where the orders are set aside",
+  "fonts": ["Proza Libre"],
+  "moment": "The baker loads a dough and its dark outline stays in the flour; minute by minute the baked bread comes back into that outline, until it is whole and has to be taken out.",
+  "thread": "The flour: it lies under the first dough at four, keeps the outline of whatever is in the ovens, takes the finger-drawn tick of whatever is out, and is missing where the rye would be.",
+  "facts": ["Thursday", "240°", "180°", "4:30", "40", "country loaves", "45 min", "5:00", "60", "baguettes", "22 min", "loaves are out", "5:10", "80", "croissants", "18 min", "5:35", "6", "focaccia", "20 min", "5:45", "48", "brioche", "16 min", "6:15", "5", "apple tarts", "40 min", "Bar Centrale", "30 croissants", "10 brioche", "6:30", "canteen", "12 country loaves", "7:00", "Signora Riva", "1 apple tart", "9:00", "rye", "flour did not arrive", "opens"]
+}

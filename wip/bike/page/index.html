@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Officina Ruota, bicycle repairs in Pavia</title>
+<meta name="description" content="Elena and Karim repair bicycles at Via dell’Esempio 14, Pavia. Prices, how long each repair takes, and how to leave a bike when the shop is closed.">
+<meta name="theme-color" content="#a8492f">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/besley-latin.woff2">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#prices">Skip to the prices</a>
+
+<main class="house">
+
+  <section class="sign" id="top" data-light="sign">
+    <div class="paint">
+      <h1>Officina <span>Ruota</span></h1>
+      <p class="promise">Leave your bike before ten and ride it home this evening.</p>
+      <div class="who">
+        <p>Elena and Karim repair bicycles in Pavia. Small repairs are ready the same evening, a full service takes two days.</p>
+        <p class="now">Open Tuesday to Saturday, 8:30 to 18:30.</p>
+      </div>
+    </div>
+    <canvas class="light" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="prices" id="prices" data-light="prices">
+    <div class="paint">
+      <h2 class="unseen">What a repair costs and how long it takes</h2>
+      <div class="tariff">
+        <ul class="jobs small">
+          <li><button type="button" data-run="evening"><b>€9</b> <span>Puncture</span></button></li>
+          <li><button type="button" data-run="evening"><b>€15</b> <span>Brake adjustment</span></button></li>
+          <li><button type="button" data-run="evening"><b>€18</b> <span>Gear adjustment</span></button></li>
+          <li><button type="button" data-run="evening"><b>€20</b> <span>Wheel truing</span></button></li>
+        </ul>
+        <p class="when same">Here before 10:00, ready the same evening.</p>
+        <ul class="jobs full">
+          <li><button type="button" data-run="days"><b>€65</b> <span>Full service</span></button></li>
+        </ul>
+        <p class="when days"><span class="count">Two days.</span></p>
+      </div>
+      <div class="terms">
+        <p>Parts are extra. We call you before doing anything that costs more than we agreed.</p>
+        <p class="hint">Press a repair and watch the light: it shows how long the bike stays with us.</p>
+      </div>
+      <p class="unseen" role="status"></p>
+    </div>
+    <canvas class="light" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="lend" id="meanwhile" data-light="lend">
+    <div class="paint">
+      <h2>Meanwhile, ride one of ours.</h2>
+      <p>We lend four old city bikes. They are free while yours is in repair.</p>
+    </div>
+    <canvas class="light" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="closed" id="closed" data-light="closed">
+    <div class="paint">
+      <h2>The shop closes at 18:30. The blue rail does not.</h2>
+      <ol>
+        <li>Lock the bike to the blue rail outside.</li>
+        <li>Drop the key in the letterbox with a note: your name, your number, what is wrong.</li>
+      </ol>
+    </div>
+    <canvas class="light" aria-hidden="true"></canvas>
+  </section>
+
+</main>
+
+<footer class="street" id="find" data-light="street">
+  <div class="track one"><p class="address"><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+dell%27Esempio+14+Pavia">Via dell’Esempio 14, Pavia</a></p></div>
+  <div class="track two"><p class="phone"><a href="tel:+390382000000">0382 000 000</a></p><p class="hours">Tuesday to Saturday, 8:30 to 18:30. See you before ten.</p></div>
+  <canvas class="light" aria-hidden="true"></canvas>
+</footer>
+
+</body>
+</html>
