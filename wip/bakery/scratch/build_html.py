@@ -58,6 +58,7 @@ html = f'''<!doctype html>
 <body>
 <main class="bench">
   <h1 class="aloud">What goes in the oven next, Thursday</h1>
+  <div class="floured">
   <header class="hour">
     <p class="now">4:00</p>
     <p class="day"><b>Thursday</b> <span class="until">The shop opens at 7:00.</span></p>
@@ -65,6 +66,7 @@ html = f'''<!doctype html>
   <div class="over" hidden><h2>Everything is out.</h2></div>
   <ol class="bakes" data-slots="0" data-rest="6">{li}
   </ol>
+  </div>
   <p class="rye"><b>No rye today.</b> The flour did not arrive.</p>
   <section class="aside" aria-label="Orders to set aside">
     <div class="order"><h3>Bar Centrale <span>by{nb}6:30</span></h3>

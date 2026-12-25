@@ -21,7 +21,8 @@ def save(a, name, w=None, q=84):
     p = f'{OUT}/{name}.webp'; im.save(p, quality=q, alpha_quality=92, method=6)
     return im.size, os.path.getsize(p) // 1024
 def parts(name):
-    full, cut = rd(f'f/{name}.png'), rd(f'f/{name}-cut.png')
+    from sprites import src
+    full, cut = rd(src(name) + '.png'), rd(src(name) + '-cut.png')
     a = cut[..., 3]
     solid = a > .5
     # colour under the soft rim comes from inside, so that no dark or light fringe is left
@@ -42,9 +43,14 @@ def box(a):
     return [round(float(v), 4) for v in (xs.min() / W, ys.min() / H, (xs.max() + 1 - xs.min()) / W, (ys.max() + 1 - ys.min()) / H)]
 if __name__ == '__main__':
     info = json.load(open('box.json')) if os.path.exists('box.json') else {}
-    for name in (sys.argv[1:] or sorted({os.path.basename(p)[:-8] for p in glob.glob('f/*-cut.png')})):
+    for name in (sys.argv[1:] or sorted({os.path.basename(p)[:-8] for p in glob.glob('d/*-cut.png')})):
         lay, alone = parts(name)
         info[name] = dict(box=box(alone[..., 3]), ratio=round(lay.shape[1] / lay.shape[0], 4), px=lay.shape[1])
         print(name, info[name], save(lay, name))
         if '-baked' in name: print('   alone', save(alone, name + '-in', w=560, q=82))
     json.dump(info, open('box.json', 'w'), indent=1)
+    css = '/* where each thing lies in its picture, so that sizes are the sizes of the bread and not of its shadow */\n'
+    for n, i in info.items():
+        x, y, w, h = i['box']; c = n[:-6] if n.endswith('-baked') else n
+        css += f".pic.{c}{{--r:{w / h * i['ratio']:.4f};--iw:{100 / w:.2f}%;--il:{-100 * x / w:.2f}%;--it:{-100 * y / h:.2f}%;--x:{x};--w:{w}}}\n"
+    open('pics.css', 'w').write(css)

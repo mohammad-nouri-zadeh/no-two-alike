@@ -62,7 +62,6 @@ font = bpy.data.fonts.load("/srv/run3/scratch/bike/dl-besley/Besley.ttf")
 def text(t, size, at, mat, depth=.0008, bold=0.0):
     c = bpy.data.curves.new("t", "FONT"); c.body, c.font, c.size, c.align_x, c.align_y, c.extrude, c.offset = t, font, size, "CENTER", "CENTER", depth, bold
     o = _add("text", c, mat); o.location, o.rotation_euler = at, (math.radians(90), 0, 0); return o
-text("LETTERE", .0335, (bx, -bd - .0006, bz + .013), ink, bold=.0007)
 # the note, folded once, with the key on a string
 nt = block("notepaper", (.092, .0012, .078), paper, (bx - .018, -bd - .020, sz - .012), bevel=0, turn=(-24, 6, 3)); block("notefold", (.092, .0012, .050), paper, (bx - .020, -bd - .0275, sz - .029), bevel=0, turn=(-12, 7, 3))
 kx, kz = bx - .050, sz - .150
@@ -92,14 +91,14 @@ def lamp_(kind, at, to, power, colour, **k):
     o = bpy.data.objects.new("l", d); s.collection.objects.link(o); o.location = at; o.rotation_euler = (V(to) - V(at)).to_track_quat("-Z", "Y").to_euler(); return o
 if mode == "night":
     bg.inputs[0].default_value = (.045, .070, .150, 1); bg.inputs[1].default_value = .42
-    lamp_("SPOT", (-1.75, -3.3, 2.95), (-.05, 0, 1.0), 620, (1.0, .66, .34), spot_size=math.radians(74), spot_blend=.95, shadow_soft_size=.045)
-    lamp_("AREA", (3.6, -2.5, 2.0), (.6, -.3, .6), 9, (.45, .60, 1.0), size=1.6)
+    lamp_("POINT", (-1.0, -3.0, 2.7), (0, 0, 1), 520, (1.0, .72, .42), shadow_soft_size=.045)
+    lamp_("AREA", (3.4, -3.2, 2.2), (.6, -.3, .6), 7, (.80, .86, 1.0), size=2.2)
 else:
     bg.inputs[0].default_value = (.62, .66, .78, 1); bg.inputs[1].default_value = .62
     d = V((1.5, -1, .55)); lamp_("SUN", d * 4, (0, 0, 0), 4.6, (1.0, .82, .60), angle=math.radians(.9))
 a = __import__("studio")._render(W, H, S, not solid, float(next((q[4:] for q in sys.argv if q.startswith("exp=")), 0)))
 if not solid: a = a
-np.save(out + ".npy", a) if W > 1500 else None
+np.save(out + ".npy", a)
 from PIL import Image
 if not solid:   # look at it on the wall's colour
     base = np.array([.55, .22, .15]) * (.55 if mode == "night" else 1.2); k = a[..., 3:4]; a = np.concatenate([a[..., :3] * k + base * (1 - k), np.ones_like(k)], -1) if "flat" in sys.argv else a

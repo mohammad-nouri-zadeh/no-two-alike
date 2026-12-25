@@ -1,0 +1,189 @@
+:root { --flour: #e3e3dd; --stone: #12302a; --dust: #f3f2ec; --hot: #c23a16 }
+*, ::before, ::after { box-sizing: border-box }
+html { background: var(--stone); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: #5d756d var(--stone) }
+body, h1, h2, h3, p, ol { margin: 0; padding: 0; font: inherit }
+ol { list-style: none }
+[hidden], .why:empty, .how:empty { display: none !important }
+::selection { background: var(--stone); color: var(--dust) }
+.aloud { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none }
+:focus-visible { outline: calc(3.5 * var(--u)) solid var(--stone); outline-offset: calc(5 * var(--u)); border-radius: calc(14 * var(--u)) }
+.aside :focus-visible { outline-color: var(--dust); outline-offset: 0 }
+
+/* ---- the bench: flour over stone. Sizes are in --u, so the whole screen grows and shrinks like one drawing. */
+.bench { --u: clamp(.82px, calc(100vw / 390), 1.55px); position: relative; min-height: 100svh; overflow-x: clip; background: var(--stone) url(img/stone.webp) 0 0 / 400px; color: var(--dust);
+  font: 400 calc(17 * var(--u)) / 1.28 'Proza Libre', 'Proza Libre stand-in', sans-serif; font-variant-numeric: lining-nums }
+.bench b { font-weight: 600 }
+.floured { position: relative; padding: calc(16 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u)); background: var(--flour) url(img/flour.webp) 0 0 / 600px; color: var(--stone) }
+.floured::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 84px; background: url(img/edge.webp) 0 0 / auto 100% repeat-x; pointer-events: none }
+
+.now, .n, .left { font-weight: 800; letter-spacing: -.03em; line-height: .76 }
+.hour { display: flex; align-items: flex-end; gap: calc(14 * var(--u)) }
+.now { font-size: calc(52 * var(--u)) }
+.day { line-height: 1.2; font-size: calc(16 * var(--u)) }
+.day b, .until { display: block }
+
+/* ---- a bake: one element, whose place and picture follow from its state */
+.bakes { display: grid; grid-template-columns: 1fr 1fr; gap: calc(20 * var(--u)) calc(18 * var(--u)); margin-top: calc(20 * var(--u)) }
+.bake { position: relative; min-width: 0; order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: calc(84 * var(--u)) 1fr; column-gap: calc(18 * var(--u)); align-items: center }
+.pic { display: block; position: relative; aspect-ratio: var(--r) }
+.pic img { position: absolute; width: var(--iw); height: auto; left: var(--il); top: var(--it); max-width: none }
+.one { width: 100% }
+.many, .gap, .grow, .baked, .bake[data-state=in] .raw, .bake[data-state=done] .raw { display: none }
+.bake[data-state=done] .baked, .bake[data-state=in] :is(.gap, .grow) { display: block }
+/* in the oven: the outline in the flour, and the bread coming back into it */
+.pic .grow { -webkit-mask: url(img/grow.webp) calc((1.5 - (var(--x) + var(--share, 0) * var(--w))) * 50%) 0 / 300% 100% no-repeat; mask: url(img/grow.webp) calc((1.5 - (var(--x) + var(--share, 0) * var(--w))) * 50%) 0 / 300% 100% no-repeat;
+  filter: brightness(calc(1 - .72 * var(--burn, 0))) saturate(calc(1 - .5 * var(--burn, 0))) }
+.what { font-weight: 600 }
+.n { font-size: calc(40 * var(--u)) }
+.bake:not([data-lead]) :is(.when, .why, .how) { display: inline }
+.bake:not([data-lead]) :is(.why, .how)::before { content: ', ' }
+.tick { display: none }
+.bake[data-state=done] .tick { display: block; position: absolute; right: 0; top: 50%; width: calc(84 * var(--u)); aspect-ratio: 260 / 224; translate: 0 -54%; background: url(img/tick-1.webp) 0 0 / 100% 100% }
+.bake:nth-child(3n+2) .tick { background-image: url(img/tick-2.webp) !important }
+.bake:nth-child(3n) .tick { background-image: url(img/tick-3.webp) !important }
+.do { display: flex; flex-direction: column; gap: calc(6 * var(--u)) }
+.do:not(:has(button:not([hidden]))) { display: none }
+
+.press { position: relative; width: 100%; min-height: calc(62 * var(--u)); padding: calc(8 * var(--u)) calc(10 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.12; text-wrap: balance; color: var(--dust) }
+.press::before { content: ''; position: absolute; z-index: -1; inset: calc(-13 * var(--u)); border: 0 solid; border-image: url(img/press.webp) 66 fill / calc(33 * var(--u)) stretch }
+.do { isolation: isolate }
+.press[data-kind=hot]::before { border-image-source: url(img/press-hot.webp) }
+.press[data-kind=quiet], .press[data-kind=wait] { color: var(--stone); border: calc(2.5 * var(--u)) solid color-mix(in srgb, var(--stone) 42%, transparent); border-radius: calc(17 * var(--u)) }
+.press[data-kind=wait] { border-color: transparent; padding-inline: 0; text-align: left; cursor: default }
+.press[data-kind=quiet]::before, .press[data-kind=wait]::before { display: none }
+.press:not(:disabled):active { transform: scale(.975); transition: transform .08s }
+.undo { align-self: flex-start; min-height: calc(46 * var(--u)); padding: 0 calc(4 * var(--u)); font-weight: 600; text-decoration: underline; text-decoration-thickness: calc(2 * var(--u)); text-underline-offset: .22em }
+.bake[data-hot] :is(.left, .unit, .when) { color: var(--hot) }
+
+/* in an oven */
+.bake[data-state=in] { order: 1; grid-column: auto; grid-template-columns: 1fr; align-content: end; row-gap: calc(10 * var(--u)) }
+.bake[data-state=in] .art { height: calc(118 * var(--u)); display: flex; align-items: flex-end }
+.bake[data-state=in] .one { width: calc(112 * var(--u)) }
+.bake[data-state=in] :is(.baguettes, .croissant, .focaccia) { width: calc(140 * var(--u)) }
+.left { font-size: calc(56 * var(--u)) }
+.unit { font-weight: 600; font-size: calc(21 * var(--u)) }
+.time { margin-bottom: calc(9 * var(--u)) }
+.bake[data-state=in] .n { font: inherit; font-weight: 600; letter-spacing: 0 }
+.bake[data-state=in] .do { align-self: end }
+[data-slots='1'] .bake[data-state=in]:not([data-lead]) { grid-column: 1 / -1; grid-template-columns: calc(130 * var(--u)) 1fr; column-gap: calc(20 * var(--u)); align-content: start }
+[data-slots='1'] .bake[data-state=in]:not([data-lead]) .do { grid-column: 1 / -1 }
+
+/* the next one, and at the end the last one in the oven */
+.bake[data-lead] { order: 2; grid-column: 1 / -1; grid-template-columns: 1fr; row-gap: calc(18 * var(--u)) }
+.bake[data-lead] .art { container-type: size; height: calc(232 * var(--u)); margin-inline: calc(-20 * var(--u)) }
+.bake[data-state=next] .many { display: block }
+.bake[data-state=next] .one { display: none }
+.many .pic { position: absolute }
+.bake[data-lead] .say { display: grid; grid-template-columns: auto 1fr; column-gap: calc(16 * var(--u)); align-content: end }
+.bake[data-lead] h2 { display: contents }
+.bake[data-state=next] .n { font-size: calc(168 * var(--u)); grid-row: 1 / span 5; align-self: end; margin-left: -.03em }
+.bake[data-lead] .what { font-size: calc(29 * var(--u)); line-height: 1.02; align-self: end; margin-bottom: calc(5 * var(--u)) }
+.bake[data-lead] .when { font-size: calc(20 * var(--u)) }
+.bake[data-lead] .press { min-height: calc(70 * var(--u)); font-size: calc(23 * var(--u)) }
+.bake[data-lead][data-state=in] .one { width: calc(216 * var(--u)); margin-left: calc(20 * var(--u)) }
+.bake[data-lead][data-state=in] .art { height: calc(232 * var(--u)) }
+.bake[data-lead][data-state=in] .say { display: block }
+.bake[data-lead][data-state=in] h2 { display: block; font-size: calc(26 * var(--u)); font-weight: 600 }
+.bake[data-lead][data-state=in] :is(.n, .what) { font-size: inherit; line-height: 1.15 }
+.bake[data-lead][data-state=in] .left { font-size: calc(130 * var(--u)) }
+.bake[data-lead][data-state=in] .unit { font-size: calc(32 * var(--u)) }
+
+/* how each dough lies there. Phone: it runs out of the sides of the screen */
+.many .loaf-raw { width: 88cqw; left: -8cqw; top: -14cqh }
+.many .tart-raw { width: 74cqw; left: 36cqw; top: -8cqh }
+#baguette[data-lead] .many { rotate: 90deg; translate: 0 -6cqh }
+#baguette .many .pic { height: 126cqw; top: -14cqw } /* turned below: see the picture for phones */
+#croissant .many .pic { width: 43cqw }
+#croissant .many .pic:nth-child(1) { left: -13cqw; top: 2cqh } #croissant .many .pic:nth-child(2) { left: 34cqw; top: -3cqh } #croissant .many .pic:nth-child(3) { left: 80cqw; top: 3cqh }
+#croissant .many .pic:nth-child(4) { left: 9cqw; top: 52cqh } #croissant .many .pic:nth-child(5) { left: 57cqw; top: 50cqh } #croissant .many .pic:nth-child(6) { display: none }
+#brioche .many .pic { width: 29cqw }
+#brioche .many .pic:nth-child(1) { left: -8cqw; top: 1cqh } #brioche .many .pic:nth-child(2) { left: 25cqw; top: -2cqh } #brioche .many .pic:nth-child(3) { left: 58cqw; top: 2cqh } #brioche .many .pic:nth-child(4) { left: 91cqw; top: 0 }
+#brioche .many .pic:nth-child(5) { left: 8cqw; top: 52cqh } #brioche .many .pic:nth-child(6) { left: 41cqw; top: 51cqh }
+#focaccia .many .pic { width: 72cqw; left: 34cqw; top: 9cqh } #focaccia .many .pic:nth-child(2) { left: -44cqw; top: 3cqh }
+
+/* everything out */
+.over { padding-top: calc(26 * var(--u)) }
+.over h2 { font-weight: 800; font-size: calc(46 * var(--u)); line-height: .98; letter-spacing: -.02em; text-wrap: balance }
+
+/* ---- the bare front edge: the orders */
+.rye { padding: calc(92 * var(--u)) calc(20 * var(--u)) 0; font-size: calc(21 * var(--u)); text-wrap: balance }
+.aside { padding: calc(28 * var(--u)) calc(20 * var(--u)) calc(34 * var(--u) + env(safe-area-inset-bottom)); display: grid; gap: calc(20 * var(--u)) }
+.order h3 { font-weight: 600; font-size: calc(18 * var(--u)); padding-bottom: calc(3 * var(--u)) }
+.order h3 span { font-weight: 400; white-space: nowrap }
+.line { display: flex; align-items: center; gap: .4em; width: 100%; min-height: calc(50 * var(--u)); text-align: left; font-size: calc(22 * var(--u)) }
+.line i { flex: none; position: relative; width: calc(32 * var(--u)); height: calc(32 * var(--u)); margin-right: calc(8 * var(--u)); border: calc(2.5 * var(--u)) solid color-mix(in srgb, var(--dust) 50%, transparent); border-radius: 50%; transition: border-color .15s }
+.line i::after { content: ''; position: absolute; left: calc(-3 * var(--u)); top: calc(-16 * var(--u)); width: calc(54 * var(--u)); aspect-ratio: 150 / 129; background: url(img/aside-1.webp) 0 0 / 100% 100%; clip-path: inset(0 100% 0 0); transition: clip-path .22s cubic-bezier(.3, .7, .3, 1) }
+.order:nth-child(even) .line i::after, .line + .line i::after { background-image: url(img/aside-2.webp) }
+.line[data-ready] i { border-color: var(--dust); border-width: calc(4 * var(--u)) }
+.line[data-hot] i { background: var(--hot); border-color: var(--dust) }
+.line[aria-pressed=true] i { border-color: transparent }
+.line[aria-pressed=true] i::after { clip-path: inset(0) }
+
+/* ---- the tablet on the wall */
+@media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 6/5) {
+  .bench { --u: min(calc(100vw / 1280), calc(100svh / 800)); width: 100%; height: 100svh; overflow: hidden; background: var(--stone) url(img/bench.webp) 0 0 / 100% 100%; font-size: calc(20 * var(--u)) }
+  .floured { position: absolute; inset: 0 0 auto; height: 76.2svh; padding: 0; background: none } .floured::after { display: none }
+  .hour { position: absolute; left: calc(42 * var(--u)); top: calc(100% + 46 * var(--u)); display: block; width: calc(236 * var(--u)); color: var(--dust) }
+  .now { font-size: calc(96 * var(--u)) } .day { margin-top: calc(18 * var(--u)); font-size: calc(20 * var(--u)) }
+  .bakes { position: absolute; left: calc(42 * var(--u)); right: calc(5.5vw + 30 * var(--u)); top: 0; bottom: calc(46 * var(--u)); margin: 0; gap: 0 calc(30 * var(--u)); grid-template-columns: minmax(0, 1fr) calc(270 * var(--u)) }
+  [data-slots='1'].bakes { grid-template-columns: calc(162 * var(--u)) minmax(0, 1fr) calc(270 * var(--u)) }
+  [data-slots='2'].bakes { grid-template-columns: calc(162 * var(--u)) calc(162 * var(--u)) minmax(0, 1fr) calc(270 * var(--u)) }
+  /* the later and the finished ones share the right-hand column, in the order of the morning */
+  .bake { order: var(--at, 0); grid-column: -2 / -1; grid-row: var(--at, auto); grid-template-columns: calc(76 * var(--u)) 1fr; column-gap: calc(18 * var(--u)) }
+  .bakes { padding-top: 0 } .bake[style*='--at']:not([data-lead]):not([data-state=in]) { grid-row: var(--at) }
+  .n { font-size: calc(46 * var(--u)) }
+  .bake[data-state=done] .tick { width: calc(70 * var(--u)); right: calc(-14 * var(--u)); top: calc(50% - 16 * var(--u)) }
+  .bake[data-state=in] { grid-row: 1 / span 6; grid-column: var(--at); row-gap: calc(16 * var(--u)); grid-template-columns: 1fr !important; align-content: end !important }
+  .bake[data-state=in] .art { height: calc(170 * var(--u)) } .bake[data-state=in] .one { width: calc(162 * var(--u)) !important }
+  .left { font-size: calc(76 * var(--u)) } .unit { font-size: calc(28 * var(--u)) } .time { margin-bottom: calc(14 * var(--u)) }
+  .bake[data-state=in]:not([data-lead]) .say { min-height: calc(214 * var(--u)) }
+  .bake[data-state=in] .do { grid-column: auto !important }
+  .press { min-height: calc(82 * var(--u)); font-size: calc(24 * var(--u)) }
+
+  .bake[data-lead] { grid-row: 1 / span 6; grid-column: -3 / -2; height: 100%; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); row-gap: calc(24 * var(--u)) }
+  .bake[data-lead] .art { height: auto; align-self: stretch; margin: 0 }
+  .bake[data-lead] .press { min-height: calc(82 * var(--u)); font-size: calc(29 * var(--u)) }
+  .bake[data-state=next] .n { font-size: calc(204 * var(--u)) } .bake[data-lead] .what { font-size: calc(37 * var(--u)) } .bake[data-lead] .when { font-size: calc(25 * var(--u)) }
+  #baguette[data-lead] .many { rotate: none; translate: none }
+  /* one oven or none in use: the dough takes the whole height, the words stand beside it */
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-lead] { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) calc(296 * var(--u)); column-gap: calc(34 * var(--u)) }
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-lead] .art { grid-row: 1 / span 2 }
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-lead] .say { display: block; align-self: end }
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-lead] .do { grid-column: 2 }
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-state=next] .n { display: block; font-size: calc(236 * var(--u)); margin-bottom: calc(26 * var(--u)) }
+  .bakes:is([data-slots='0'], [data-slots='1']) .bake[data-lead] .what { display: block; font-size: calc(42 * var(--u)) }
+  .bake[data-lead][data-state=in] .art { height: auto; align-items: center; margin-left: 0 } .bake[data-lead][data-state=in] .one { width: min(96cqw, 74cqh) !important; margin: 0 auto }
+  .bake[data-lead][data-state=in] .left { font-size: calc(204 * var(--u)) } .bake[data-lead][data-state=in] .unit { font-size: calc(44 * var(--u)) } .bake[data-lead][data-state=in] :is(.n, .what) { display: inline !important; font-size: calc(32 * var(--u)) !important }
+
+  /* the doughs run out of the top edge */
+  .many .loaf-raw { width: 118cqw; left: -22cqw; top: 3cqh }
+  .many .tart-raw { width: 86cqw; left: 5cqw; top: -26cqh }
+  #baguette .many .pic { height: auto; width: 14.5cqw; top: auto } #baguette .many .pic:nth-child(1) { left: 0; bottom: 5cqh } #baguette .many .pic:nth-child(2) { left: 21cqw; bottom: 0 } #baguette .many .pic:nth-child(3) { left: 42cqw; bottom: 7cqh } #baguette .many .pic:nth-child(4) { left: 63cqw; bottom: 2cqh } #baguette .many .pic:nth-child(5) { left: 84cqw; bottom: 6cqh }
+  #croissant .many .pic, #brioche .many .pic { width: 47cqw } #croissant .many .pic:nth-child(n) { left: calc(var(--c) * 52cqw); top: calc(var(--l) * 26cqh - 3cqh) } #brioche .many .pic:nth-child(n) { left: calc(var(--c) * 52cqw); top: calc(var(--l) * 30cqh - 9cqh) }
+  .many .pic:nth-child(odd) { --c: 0 } .many .pic:nth-child(even) { --c: 1 } .many .pic:nth-child(-n+2) { --l: 1 } .many .pic:nth-child(n+3):nth-child(-n+4) { --l: 2 } .many .pic:nth-child(n+5) { --l: 0 }
+  #croissant .many .pic:nth-child(6) { display: block }
+  #focaccia .many .pic { width: 100cqw; left: 0; top: auto; bottom: 3cqh } #focaccia .many .pic:nth-child(2) { left: 0; top: auto; bottom: calc(3cqh + 72cqw) }
+  [data-slots='2'] #focaccia .many .pic { width: 88cqw } [data-slots='2'] #tart .many .pic { width: 84cqw; top: auto; bottom: 2cqh }
+
+  /* everything out: the whole morning on the bench */
+  [data-day=over] .over { position: absolute; left: calc(42 * var(--u)); top: calc(46 * var(--u)); padding: 0 } .over h2 { font-size: calc(58 * var(--u)) }
+  [data-lead=none].bakes { top: calc(140 * var(--u)); grid-template-columns: repeat(3, 1fr); align-items: center; gap: calc(10 * var(--u)) calc(44 * var(--u)) }
+  [data-lead=none] .bake.bake { grid-column: auto; grid-row: auto; order: var(--at); grid-template-columns: calc(150 * var(--u)) 1fr }
+  [data-lead=none] .bake .tick.tick { right: auto; left: calc(250 * var(--u)); top: calc(50% - 28 * var(--u)) }
+
+  .rye { position: absolute; right: calc(40 * var(--u)); top: calc(76.2svh + 54 * var(--u)); width: calc(164 * var(--u)); padding: 0; font-size: calc(20 * var(--u)); text-wrap: wrap } .rye b { display: block }
+  .aside { position: absolute; left: calc(326 * var(--u)); right: calc(226 * var(--u)); top: calc(76.2svh + 50 * var(--u)); padding: 0; grid-template-columns: 1.02fr 1.06fr .98fr; gap: calc(18 * var(--u)) }
+  .order h3 { font-size: calc(20 * var(--u)); padding-bottom: 0 } .order h3 span { display: block } .line { font-size: calc(23 * var(--u)); min-height: calc(47 * var(--u)) } .line i { width: calc(30 * var(--u)); height: calc(30 * var(--u)) }
+}
+/* a tablet held upright */
+@media (min-width: 700px) and (max-aspect-ratio: 6/5) { .aside { grid-template-columns: repeat(3, 1fr) } .order h3 span { display: block } .line { font-size: calc(18 * var(--u)) } .bake[data-lead] .art { height: calc(300 * var(--u)) } }
+
+/* ---- movement: a loaded dough goes to its oven and turns into its outline; a finger draws the tick */
+.live .bake .art { view-transition-class: art }
+.fresh .tick { animation: finger .3s .36s cubic-bezier(.4, .2, .3, 1) both }
+@keyframes finger { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .75, .2, 1) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } }
+@media print { .press, .undo { display: none } }

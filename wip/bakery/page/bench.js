@@ -149,7 +149,7 @@
     attr(list, 'data-slots', inside.length)
     attr(list, 'data-rest', rest.length)
     attr(list, 'data-lead', lead ? lead.b.id : 'none')
-    attr(document.documentElement, 'data-day', lead ? 'on' : 'over')
+    attr($('.bench'), 'data-day', lead ? 'on' : 'over')
 
     for (const s of all) {
       const li = items[s.b.id], w = words(s, lead, last && last.id === s.b.id)
@@ -212,10 +212,11 @@
     const t = now(), day = read(t), s = day.by[id], stamp = Math.floor(t)
     if (s.state === 'in') {
       state.log.push({ t: stamp, id, to: 'out' })
+      items[id].classList.add('fresh')
       say(`${s.b.name} out at ${clock(stamp)}.`)
     } else if (s.state === 'next' && (!s.full || s.full.left <= SOON)) {
       const group = Date.now()
-      if (s.full) state.log.push({ t: stamp, id: s.full.b.id, to: 'out', group })
+      if (s.full) { state.log.push({ t: stamp, id: s.full.b.id, to: 'out', group }); items[s.full.b.id].classList.add('fresh') }
       state.log.push({ t: stamp, id, to: 'in', group })
       say(`${s.b.name} in oven ${s.b.oven}, out at ${clock(stamp + s.b.min)}.`)
     }

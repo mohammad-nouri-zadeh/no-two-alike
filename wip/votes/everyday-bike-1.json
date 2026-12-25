@@ -1,0 +1,59 @@
+{
+  "pages": {
+    "sag": {
+      "design": 4.9,
+      "usability": 6.9,
+      "creativity": 2.9,
+      "content": 6.5,
+      "best": "Every fact from the brief is there in plain order, readable without pressing anything, and it works just as well on a phone.",
+      "costs": [
+        "It looks like a default template: neutral sans on beige, white cards with a coloured top edge, side-ruled callouts, a narrow column with wide empty sides (desktop all the way down, 47 to 100%).",
+        "The only picture is a small bicycle wheel beside the name that does nothing, so no idea belongs to this shop (desktop at 0%).",
+        "The table is called 'Prices and times' but gives a time only for the full service; the same-evening rule is in a callout under it (desktop, 7 to 40%)."
+      ],
+      "machine_made": 8,
+      "machine_made_why": "Outlined pill links, cards with a coloured top border, callouts with a blue left rule, one blue accent on beige: the standard kit, with nothing that shows a personal choice.",
+      "show_a_friend": "nothing"
+    },
+    "jod": {
+      "design": 7.0,
+      "usability": 7.1,
+      "creativity": 7.2,
+      "content": 7.3,
+      "best": "The bike is the price list: press a label and the drawing acts out that repair (the flat tyre fills up, the bent wheel runs true), while the total and the day it will be ready appear and the choice is carried into the note for the letterbox.",
+      "costs": [
+        "The first screen is crowded: the 'EUR 65 Full service' label sits on the handlebars and nearly touches the answer above it (desktop at 0%). At 1280 x 720 it meets the answer's blue bar and the gear and puncture labels are cut by the bottom edge; at 1024 wide the brake label runs off the right side.",
+        "A pressed part turns the same blue as the rail behind the bike, so the rear brake and the gears are hard to pick out (desktop at 0%, after pressing).",
+        "Address and opening days come only at the very end and there is no menu to reach them; below the first screen nothing moves any more (desktop, 87 to 100%)."
+      ],
+      "machine_made": 4,
+      "machine_made_why": "The blue rail that runs through the page and becomes the footer, and the repairs that are acted out, look like decisions. The pill labels with a hard bottom edge, the 1-2-3 steps and the tilted yellow note are familiar moves.",
+      "show_a_friend": "Press 'Puncture': the front tyre goes flat and pumps itself up again."
+    },
+    "fin": {
+      "design": 6.6,
+      "usability": 7.3,
+      "creativity": 6.3,
+      "content": 7.1,
+      "best": "The first screen answers nearly everything at once: a repair tag tied to the handlebar lists each job with its price and its time, and the bar at the bottom keeps the total and the phone number in reach.",
+      "costs": [
+        "After the first screen it gets sparse: one flat mint background, only black bikes, four identical loan bikes, and an empty right half in the footer (desktop, 27 to 47% and 100%).",
+        "Nothing moves: a ticked part switches to red at once, and pointing at the rows or the bike gives no response, so a good idea stays a still picture (desktop at 0%).",
+        "Wheel truing only says 'Ask us when', and the note cannot be filled in or printed, only copied by hand (desktop at 0%, and 60 to 87%)."
+      ],
+      "machine_made": 5,
+      "machine_made_why": "The tag on its string and the day line with the red 10:00 mark are real ideas for this shop. The cloned bikes, the tilted note, the 1-2-3 steps and the giant phone number are stock pieces.",
+      "show_a_friend": "The price list as a repair tag tied to the handlebar: tick a job and that part of the bike turns red."
+    }
+  },
+  "ranking": [
+    "jod",
+    "fin",
+    "sag"
+  ],
+  "sure": {
+    "first over second": 70,
+    "second over third": 95
+  },
+  "notes": "Nothing is broken: no errors, no sideways scrolling on a phone, keyboard focus is visible on all three. In jod and fin only the labels or rows react, not the drawing itself. The wording in jod follows the date and hour; I saw it on the evening of 24 December (it warns about the holiday) and with the clock set to a Wednesday, Saturday, Sunday and Monday, and it was right each time. In jod I filled in the note and saved it as a PDF; I did not print on paper, call the number or open the map. The phone was an emulated 390 x 844 touch screen. Nothing told me who made which page."
+}

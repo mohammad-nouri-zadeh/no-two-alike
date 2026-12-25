@@ -1,0 +1,1 @@
+cd /srv/run3/scratch/bakery && python3 pack.py > pack.log && python3 build_html.py > /dev/null && { cat bench.src.css pics.css; for i in loaf baguette croissant focaccia brioche tart; do echo "#$i .art{view-transition-name:$i-art}#$i .say{view-transition-name:$i-say}"; done; } > /srv/run3/pushed/bakery/page/bench.css
